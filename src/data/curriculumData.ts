@@ -7,7 +7,7 @@ export const VOCABULARY_DECK: VocabWord[] = [
     pronunciation: '/ɑːˈtɪk.jə.leɪt/',
     partOfSpeech: 'verb / adjective',
     meaningEnglish: 'To express ideas or feelings clearly and effectively in words.',
-    meaningHindi: 'स्पष्ट और प्रभावी ढंग से अपने विचार व्यक्त करना',
+    simpleNote: 'Think of speaking your thoughts cleanly with zero confusion.',
     examples: [
       'She was able to articulate the product vision in two minutes.',
       'He is an articulate speaker who keeps every audience engaged.',
@@ -23,7 +23,7 @@ export const VOCABULARY_DECK: VocabWord[] = [
     pronunciation: '/rɪˈzɪl.jənt/',
     partOfSpeech: 'adjective',
     meaningEnglish: 'Able to recover quickly from difficulties, setbacks, or stress.',
-    meaningHindi: 'कठिनाइयों या असफलता से जल्दी उबरने वाला (लचीला और मजबूत)',
+    simpleNote: 'Like a spring that bounces right back after being pressed down.',
     examples: [
       'Small teams often build the most resilient habits.',
       'Staying resilient during tough interviews pays off over time.',
@@ -39,7 +39,7 @@ export const VOCABULARY_DECK: VocabWord[] = [
     pronunciation: '/kənˈsaɪs/',
     partOfSpeech: 'adjective',
     meaningEnglish: 'Giving clear information in just a few words without unnecessary filler.',
-    meaningHindi: 'संक्षिप्त लेकिन स्पष्ट (कम शब्दों में पूरी बात)',
+    simpleNote: 'Short + complete: say everything needed in fewer words.',
     examples: [
       'Managers appreciate concise status updates.',
       'Keep your resume summary concise and focused on impact.',
@@ -55,7 +55,7 @@ export const VOCABULARY_DECK: VocabWord[] = [
     pronunciation: '/kəˈlæb.ə.reɪt/',
     partOfSpeech: 'verb',
     meaningEnglish: 'To work jointly with others toward a shared goal.',
-    meaningHindi: 'मिलकर काम करना / सहयोग करना',
+    simpleNote: 'Co- (together) + labor (work) = team up on a task.',
     examples: [
       'Designers and engineers collaborate closely before every release.',
       'I would love to collaborate with you on this presentation.',
@@ -71,7 +71,7 @@ export const VOCABULARY_DECK: VocabWord[] = [
     pronunciation: '/kənˈsɪs.tənt/',
     partOfSpeech: 'adjective',
     meaningEnglish: 'Acting or performing in the same steady, reliable way over time.',
-    meaningHindi: 'निरंतर / एक जैसा बने रहने वाला',
+    simpleNote: 'Showing up steadily day after day without wild ups and downs.',
     examples: [
       'Consistent daily practice beats cramming once a week.',
       'Her writing tone stayed consistent across the whole article.',
@@ -87,7 +87,7 @@ export const VOCABULARY_DECK: VocabWord[] = [
     pronunciation: '/ˈklær.ɪ.faɪ/',
     partOfSpeech: 'verb',
     meaningEnglish: 'To make a confusing point or statement easier to understand.',
-    meaningHindi: 'स्पष्ट करना / संदेह दूर करना',
+    simpleNote: 'Make something crystal clear so everyone understands the same thing.',
     examples: [
       'Could you clarify what you meant by "next sprint"?',
       'Let me clarify my earlier message so there is no confusion.',
@@ -103,7 +103,7 @@ export const VOCABULARY_DECK: VocabWord[] = [
     pronunciation: '/præɡˈmæt.ɪk/',
     partOfSpeech: 'adjective',
     meaningEnglish: 'Dealing with things sensibly and realistically based on practical results.',
-    meaningHindi: 'व्यावहारिक (केवल सिद्धांत के बजाय वास्तविक हल पर ध्यान देने वाला)',
+    simpleNote: 'Focused on what actually works in real life, not just theory.',
     examples: [
       'Instead of rewriting everything, we took a pragmatic approach.',
       'A pragmatic leader listens to constraints before promising deadlines.',
@@ -119,7 +119,7 @@ export const VOCABULARY_DECK: VocabWord[] = [
     pronunciation: '/æmˈbɪɡ.ju.əs/',
     partOfSpeech: 'adjective',
     meaningEnglish: 'Unclear or open to more than one possible interpretation.',
-    meaningHindi: 'अस्पष्ट / जिसके एक से अधिक अर्थ निकल सकें',
+    simpleNote: 'Vague—two readers could understand two different meanings.',
     examples: [
       'The contract wording was ambiguous, so we asked for revisions.',
       'Avoid ambiguous pronouns like "it" when referring to two nouns.',
@@ -135,7 +135,7 @@ export const VOCABULARY_DECK: VocabWord[] = [
     pronunciation: '/ˈnjuː.ɑːns/',
     partOfSpeech: 'noun',
     meaningEnglish: 'A subtle difference in meaning, tone, or expression.',
-    meaningHindi: 'बारीकी / सूक्ष्म अंतर',
+    simpleNote: 'The small shade of difference between two nearly similar words.',
     examples: [
       'Reading novels helps you notice the nuance between similar words.',
       'Translated phrases often lose their cultural nuance.',
@@ -151,7 +151,7 @@ export const VOCABULARY_DECK: VocabWord[] = [
     pronunciation: '/əkˈnɒl.ɪdʒ/',
     partOfSpeech: 'verb',
     meaningEnglish: 'To accept, recognize, or confirm that something exists or was received.',
-    meaningHindi: 'स्वीकार करना / किसी बात या संदेश की प्राप्ति मानना',
+    simpleNote: 'A polite way to say "I received your message" or "I see your point".',
     examples: [
       'Thank you for acknowledging receipt of the invoice.',
       'Good speakers acknowledge opposing viewpoints respectfully.',
@@ -167,7 +167,7 @@ export const VOCABULARY_DECK: VocabWord[] = [
     pronunciation: '/prəˈkræs.tɪ.neɪt/',
     partOfSpeech: 'verb',
     meaningEnglish: 'To delay or postpone doing something important without a good reason.',
-    meaningHindi: 'टालमटोल करना / जरूरी काम को बाद पर टालना',
+    simpleNote: 'Putting off an important task until later even when you know better.',
     examples: [
       'When a task feels huge, people tend to procrastinate.',
       'Breaking work into ten-minute steps helps me stop procrastinating.',
@@ -183,10 +183,10 @@ export const VOCABULARY_DECK: VocabWord[] = [
     pronunciation: '/ˈfluː.ənt/',
     partOfSpeech: 'adjective',
     meaningEnglish: 'Able to speak or write a language smoothly, naturally, and effortlessly.',
-    meaningHindi: 'धाराप्रवाह (बिना रुके सहजता से बोलने या लिखने वाला)',
+    simpleNote: 'Speaking smoothly at a natural pace without stopping to search for basic words.',
     examples: [
-      'You do not need an accent to become fluent in English.',
-      'She is fluent in both Hindi and English.',
+      'You do not need a foreign accent to become fluent in English.',
+      'She is fluent in both Tamil and English.',
     ],
     synonyms: ['smooth', 'natural', 'proficient'],
     antonyms: ['halting', 'hesitant'],
@@ -208,18 +208,18 @@ export const READING_PASSAGES: ReadingPassage[] = [
       'Sixty days later, his commute was still fifteen minutes long, yet everything had changed. He could follow meetings more easily, and his colleagues noticed that his emails sounded calmer and clearer.',
     ],
     summary: 'Replacing passive phone scrolling during a short daily commute with focused 15-minute English practice transformed Aarav’s confidence at work.',
-    summaryHindi: 'रोज़ाना मेट्रो के 15 मिनट के सफर में सोशल मीडिया की जगह पॉडकास्ट और नोट्स लेने की छोटी आदत ने आरव की इंग्लिश और आत्मविश्वास बदल दिया।',
+    takeawayTip: 'Short, daily 15-minute habits build stronger fluency than occasional weekend study.',
     difficultWords: [
       {
         word: 'commute',
         meaningEnglish: 'Regular journey between home and work.',
-        meaningHindi: 'घर से ऑफिस आने-जाने का रोज़ का सफर',
+        simpleNote: 'Your daily travel to and from office or college.',
         example: 'My morning commute takes thirty minutes by bus.',
       },
       {
         word: 'jotted down',
         meaningEnglish: 'Wrote something quickly on paper.',
-        meaningHindi: 'जल्दी से नोट कर लेना',
+        simpleNote: 'Made a quick short note before you forget it.',
         example: 'She jotted down his phone number on a sticky note.',
       },
     ],
@@ -227,7 +227,7 @@ export const READING_PASSAGES: ReadingPassage[] = [
       {
         sentence: 'Sixty days later, his commute was still fifteen minutes long, yet everything had changed.',
         simpleExplanation: '"Yet" works like "but" here—even though the travel time stayed the same, his results were completely different.',
-        hindiExplanation: 'यहाँ "yet" का मतलब "फिर भी/लेकिन" है—सफर का समय वही रहा, पर उसकी प्रगति पूरी तरह बदल गई।',
+        easyBreakdown: 'Part 1: Time stayed 15 minutes. + "yet" (but surprisingly) + Part 2: His English skills transformed.',
       },
     ],
     questions: [
@@ -269,18 +269,18 @@ export const READING_PASSAGES: ReadingPassage[] = [
       'Learning to write concisely is no longer just a skill for authors or executives. Today, clear written communication helps engineers, designers, and analysts collaborate across time zones without burnout.',
     ],
     summary: 'Structured, concise written updates save teams from unnecessary meetings and make cross-timezone collaboration smoother.',
-    summaryHindi: 'स्पष्ट और संक्षिप्त लेखन बेवजह की मीटिंग्स को कम करता है और अलग-अलग टाइम ज़ोन में काम आसान बनाता है।',
+    takeawayTip: 'Put context, the needed decision, and the deadline at the top of work messages.',
     difficultWords: [
       {
         word: 'vague',
         meaningEnglish: 'Not clearly expressed or lacking specific details.',
-        meaningHindi: 'अस्पष्ट / अधूरा',
+        simpleNote: 'Fuzzy or incomplete—leaves readers guessing.',
         example: 'His reply was too vague to act on.',
       },
       {
         word: 'burnout',
         meaningEnglish: 'Extreme physical or mental exhaustion caused by overwork.',
-        meaningHindi: 'अत्यधिक काम से होने वाली थकान',
+        simpleNote: 'Feeling completely drained after prolonged stress.',
         example: 'Constant back-to-back calls can lead to burnout.',
       },
     ],
@@ -288,7 +288,7 @@ export const READING_PASSAGES: ReadingPassage[] = [
       {
         sentence: 'In contrast, a well-structured message states the context, the decision needed, and the deadline right at the top.',
         simpleExplanation: 'Good workplace messages put three essentials first: background, what action is requested, and by when.',
-        hindiExplanation: 'अच्छे प्रोफेशनल मैसेज शुरुआत में ही तीन बातें साफ लिख देते हैं: संदर्भ, जरूरी निर्णय, और अंतिम समय।',
+        easyBreakdown: '"In contrast" (unlike vague messages) -> states 3 items right at the start so teammates can reply fast.',
       },
     ],
     questions: [
@@ -331,18 +331,18 @@ export const READING_PASSAGES: ReadingPassage[] = [
       'Kabir: I have about forty minutes before my next call, so I am totally down for lunch!',
     ],
     summary: 'A casual friendly conversation using natural idioms like "long time no see", "getting the hang of it", and "totally down for".',
-    summaryHindi: 'दोस्तों के बीच सहज बातचीत जिसमें "getting the hang of it" (आदत पड़ना/समझ आने लगना) जैसे प्राकृतिक मुहावरे उपयोग हुए हैं।',
+    takeawayTip: 'Short natural phrases like "grab a bite" and "getting the hang of it" make casual talk effortless.',
     difficultWords: [
       {
         word: 'getting the hang of it',
         meaningEnglish: 'Learning how to do something smoothly after initial practice.',
-        meaningHindi: 'धीरे-धीरे काम को सही से समझ लेना',
+        simpleNote: 'Starting to feel comfortable and confident with a new skill.',
         example: 'Driving felt scary at first, but now I am getting the hang of it.',
       },
       {
         word: 'down for',
         meaningEnglish: 'Informal phrase meaning enthusiastic or willing to join an activity.',
-        meaningHindi: 'किसी प्लान के लिए तैयार होना',
+        simpleNote: 'Casual way to say "Yes, count me in!"',
         example: 'I am down for a movie tonight.',
       },
     ],
@@ -350,7 +350,7 @@ export const READING_PASSAGES: ReadingPassage[] = [
       {
         sentence: 'How have you been holding up with the new job?',
         simpleExplanation: '"How have you been holding up?" is a caring, natural way to ask how someone is coping with a busy or challenging situation.',
-        hindiExplanation: 'यह पूछने का अपनापन भरा तरीका है कि नई या व्यस्त स्थिति में सामने वाला कैसा संभाल रहा है।',
+        easyBreakdown: 'Friendly way to ask: "How are you managing everything during this busy time?"',
       },
     ],
     questions: [
@@ -380,18 +380,18 @@ export const READING_PASSAGES: ReadingPassage[] = [
       'Critics caution that pocket forests cannot replace large municipal parks or broader emissions cuts. Yet residents near newly planted plots already report measurably cooler sidewalks and quieter evenings.',
     ],
     summary: 'Dense urban micro-forests are helping cool neighborhoods and absorb rainwater, complementing—though not replacing—larger climate policies.',
-    summaryHindi: 'शहरों के बीच छोटे घने जंगल (माइक्रो-फॉरेस्ट) तापमान घटाने और बारिश का पानी सोखने में मदद कर रहे हैं।',
+    takeawayTip: 'Notice how "Unlike..." and "Yet..." clearly contrast two sides of a news topic.',
     difficultWords: [
       {
         word: 'manicured',
         meaningEnglish: 'Neatly trimmed and carefully maintained.',
-        meaningHindi: 'बहुत सलीके से काटा-छांटा गया',
+        simpleNote: 'Cut evenly and kept very tidy, like a golf course lawn.',
         example: 'The hotel was surrounded by manicured gardens.',
       },
       {
         word: 'harboring',
         meaningEnglish: 'Giving shelter or a safe home to.',
-        meaningHindi: 'आश्रय या जगह देना',
+        simpleNote: 'Providing a safe home or shelter for birds and insects.',
         example: 'Old oak trees harbor dozens of bird species.',
       },
     ],
@@ -399,7 +399,7 @@ export const READING_PASSAGES: ReadingPassage[] = [
       {
         sentence: 'Critics caution that pocket forests cannot replace large municipal parks or broader emissions cuts.',
         simpleExplanation: 'While micro-forests are helpful, experts warn they are only one piece of the solution and cannot substitute for big parks or reducing pollution.',
-        hindiExplanation: 'आलोचक चेतावनी देते हैं कि छोटे जंगल बड़े पार्कों या प्रदूषण कम करने की नीतियों की पूरी जगह नहीं ले सकते।',
+        easyBreakdown: 'Main point: Small urban forests help, but cities still need big parks and lower pollution.',
       },
     ],
     questions: [
@@ -505,49 +505,49 @@ export const COMMON_MISTAKES = [
     incorrect: 'Myself Rahul Sharma.',
     correct: 'I am Rahul Sharma. / My name is Rahul Sharma.',
     explanation: '"Myself" is a reflexive pronoun and should not start an introduction.',
-    hindi: 'परिचय देते समय "Myself" की जगह "I am" या "My name is" बोलें।',
+    tip: 'Always introduce yourself with "I am..." or "My name is...".',
   },
   {
     incorrect: 'Please revert back to me.',
     correct: 'Please reply to me. / Please get back to me.',
     explanation: '"Revert" already means return/reply, so "revert back" is redundant and unnatural in global English.',
-    hindi: '"Revert back" की जगह सरल और प्रोफेशनल "reply" या "get back to me" लिखें।',
+    tip: 'Use clean, modern phrasing like "Please reply" or "Let me know".',
   },
   {
     incorrect: 'I am agree with your point.',
     correct: 'I agree with your point.',
     explanation: '"Agree" is a verb, not an adjective, so do not put "am" before it.',
-    hindi: '"Agree" एक क्रिया (verb) है, इसलिए इसके साथ "am" नहीं लगता।',
+    tip: 'Treat "agree" just like "think" or "know": "I agree", not "I am agree".',
   },
   {
     incorrect: 'Let us discuss about the project.',
     correct: 'Let us discuss the project.',
     explanation: '"Discuss" directly takes the topic without "about".',
-    hindi: '"Discuss" के बाद "about" का प्रयोग गलत है।',
+    tip: 'Say "discuss the project" OR "talk about the project"—never mix them.',
   },
   {
     incorrect: 'He is my cousin brother.',
     correct: 'He is my cousin.',
     explanation: 'In standard English, "cousin" is gender-neutral; adding "brother/sister" is unnecessary.',
-    hindi: 'English में सिर्फ "cousin" काफी है, "brother/sister" जोड़ने की जरूरत नहीं।',
+    tip: 'Just say "my cousin"—add "he/she" if gender matters.',
   },
   {
     incorrect: 'I did a mistake.',
     correct: 'I made a mistake.',
     explanation: 'The natural collocation in English is "make a mistake", not "do a mistake".',
-    hindi: 'English में गलती करने के लिए "make a mistake" बोला जाता है, "do" नहीं।',
+    tip: 'Remember: we "make a mistake", "make a decision", and "make progress".',
   },
   {
-    incorrect: 'What is the good time?',
-    correct: 'What time is it? / Could you tell me the time?',
-    explanation: '"Good time" is a direct translation from Hindi ("शुभ/अच्छा समय") and sounds unnatural when asking the clock time.',
-    hindi: 'समय पूछने के लिए सीधे "What time is it?" बोलें।',
+    incorrect: 'Today morning I woke up early.',
+    correct: 'This morning I woke up early.',
+    explanation: 'In standard English, use "this morning / this afternoon / this evening", not "today morning".',
+    tip: 'Pair "this" with parts of today: this morning, this afternoon, tonight.',
   },
   {
     incorrect: 'I am having two siblings.',
     correct: 'I have two siblings.',
-    explanation: 'Possession uses simple "have", not continuous "am having".',
-    hindi: 'रिश्ते या अधिकार बताने के लिए "have" लगता है, "am having" नहीं।',
+    explanation: 'Possession and family relationships use simple "have", not continuous "am having".',
+    tip: 'Use "have" for things you own or family members; use "having" for meals ("having lunch").',
   },
 ];
 
@@ -555,49 +555,49 @@ export const IDIOMS_LIST = [
   {
     idiom: 'Break the ice',
     meaning: 'To make people feel relaxed and start conversation in an awkward or new setting.',
-    hindi: 'चुप्पी तोड़ना / माहौल को सहज बनाना',
+    usageNote: 'Great for the first 2 minutes of a meeting, interview, or group event.',
     example: 'A quick two-truths-and-a-lie game helped break the ice in the workshop.',
   },
   {
     idiom: 'Hit the nail on the head',
     meaning: 'To describe or identify a problem or point with exact accuracy.',
-    hindi: 'बिल्कुल सटीक बात कहना',
+    usageNote: 'Polite way to tell someone "You got that 100% right!"',
     example: 'Your feedback hit the nail on the head—the intro paragraph was too long.',
   },
   {
     idiom: 'On the same page',
     meaning: 'Having a shared understanding or agreement about a plan.',
-    hindi: 'एक ही समझ या सहमति पर होना',
+    usageNote: 'Popular workplace phrase for confirming team alignment.',
     example: 'Let us review the timeline so everyone is on the same page.',
   },
   {
     idiom: 'Bite the bullet',
     meaning: 'To face a difficult or unpleasant task with courage instead of avoiding it.',
-    hindi: 'कठिन काम को हिम्मत से निपटाना',
+    usageNote: 'Used when you stop delaying something tough and finally do it.',
     example: 'I decided to bite the bullet and record myself speaking English every day.',
   },
   {
     idiom: 'Call it a day',
     meaning: 'To stop working on something for the rest of the day.',
-    hindi: 'आज का काम यहीं समाप्त करना',
+    usageNote: 'Friendly closing line at the end of a long work session.',
     example: 'We have finished all the edits—let us call it a day.',
   },
   {
     idiom: 'Under the weather',
     meaning: 'Feeling slightly unwell or sick.',
-    hindi: 'तबीयत थोड़ा खराब लगना',
+    usageNote: 'Polite way to explain taking a sick day without going into detail.',
     example: 'I am feeling a bit under the weather, so I will work from home today.',
   },
   {
     idiom: 'Think outside the box',
     meaning: 'To approach a challenge creatively rather than in a routine way.',
-    hindi: 'लीक से हटकर नया सोचना',
+    usageNote: 'Used in brainstorming and problem-solving discussions.',
     example: 'To win over tough clients, we had to think outside the box.',
   },
   {
     idiom: 'Once in a blue moon',
     meaning: 'Happening very rarely.',
-    hindi: 'ईद का चाँद होना / बहुत कम होना',
+    usageNote: 'Light, natural way to replace "almost never".',
     example: 'I eat fast food only once in a blue moon.',
   },
 ];
@@ -606,82 +606,82 @@ export const PHRASAL_VERBS_LIST = [
   {
     verb: 'Bring up',
     meaning: 'To mention or introduce a topic in conversation.',
-    hindi: 'कोई विषय बातचीत में उठाना',
+    usageNote: 'Often used in meetings ("Glad you brought that up").',
     example: 'She brought up the budget concern during the review.',
   },
   {
     verb: 'Figure out',
     meaning: 'To understand or solve something after thinking about it.',
-    hindi: 'समझना या हल निकालना',
+    usageNote: 'More natural in speech than "calculate" or "determine".',
     example: 'It took me ten minutes to figure out why the code failed.',
   },
   {
     verb: 'Follow up',
     meaning: 'To check in again after an earlier message, meeting, or action.',
-    hindi: 'दोबारा संपर्क करके स्थिति जानना',
+    usageNote: 'Essential phrase for emails and client communication.',
     example: 'I will follow up with the hiring manager on Thursday.',
   },
   {
     verb: 'Put off',
     meaning: 'To postpone or delay something until later.',
-    hindi: 'टाल देना',
+    usageNote: 'Everyday synonym for "procrastinate" or "postpone".',
     example: 'Do not put off speaking practice just because you feel shy.',
   },
   {
     verb: 'Look into',
     meaning: 'To investigate or examine a problem carefully.',
-    hindi: 'जांच या पड़ताल करना',
+    usageNote: 'Polite reassurance when someone reports an issue.',
     example: 'Thank you for reporting this—I will look into it right away.',
   },
   {
     verb: 'Run out of',
     meaning: 'To use up the entire supply of something.',
-    hindi: 'खत्म हो जाना',
+    usageNote: 'Works for time, coffee, battery, or patience.',
     example: 'We ran out of time before reaching the final slide.',
   },
   {
     verb: 'Catch up',
     meaning: 'To reach the same level or share recent life updates with someone.',
-    hindi: 'बराबरी पर आना / हाल-चाल साझा करना',
+    usageNote: 'Casual and warm with friends or teammates.',
     example: 'Let us grab coffee this weekend and catch up!',
   },
   {
     verb: 'Carry on',
     meaning: 'To continue doing something.',
-    hindi: 'जारी रखना',
+    usageNote: 'Encouraging phrase when resuming after an interruption.',
     example: 'Please carry on with your presentation.',
   },
 ];
 
-export const ENGLISH_VS_HINDI_COMPARISONS = [
+export const CONFUSING_WORD_PAIRS = [
   {
     topic: 'Listen vs Hear',
-    englishRule: '"Hear" happens automatically when sound reaches your ears; "Listen (to)" means paying active attention.',
-    hindiNuance: '"Hear" = सुनाई देना (अपने आप), "Listen to" = ध्यान से सुनना। हमेशा "listen TO music" बोलें।',
+    rule: '"Hear" happens automatically when sound reaches your ears; "Listen (to)" means paying active attention.',
+    easyTip: 'You always "listen TO" music or a person, while you simply "hear" a sudden noise.',
     example: 'I heard a loud noise outside, so I stopped listening to the podcast.',
   },
   {
     topic: 'Say vs Tell',
-    englishRule: 'You "say something" (to someone), while you "tell someone" (something).',
-    hindiNuance: '"Tell" के तुरंत बाद व्यक्ति आता है ("Tell me"), जबकि "Say" के बाद बात आती है ("Say hello")।',
+    rule: 'You "say something" (to someone), while you "tell someone" (something).',
+    easyTip: '"Tell" always has a person right after it ("Tell me"); "say" focuses on the words ("Say hello").',
     example: 'She told me that she was busy. / She said that she was busy.',
   },
   {
     topic: 'Since vs For',
-    englishRule: '"Since" marks the starting point; "For" measures total duration.',
-    hindiNuance: 'Hindi में दोनों के लिए "से" आता है ("सोमवार से" = since Monday, "दो घंटे से" = for two hours)।',
+    rule: '"Since" marks the starting point; "For" measures total duration.',
+    easyTip: 'Use "since" with a point on the calendar/clock (2021, Monday) and "for" with a count of time (3 years, 2 hours).',
     example: 'I have lived here since 2020. / I have lived here for six years.',
   },
   {
     topic: 'Borrow vs Lend',
-    englishRule: '"Borrow" = take temporarily; "Lend" = give temporarily.',
-    hindiNuance: 'Hindi में दोनों को "उधार" कहते हैं, लेकिन उधार लेना = borrow, उधार देना = lend।',
+    rule: '"Borrow" = take temporarily; "Lend" = give temporarily.',
+    easyTip: 'Borrow FROM someone (receive); Lend TO someone (give).',
     example: 'Can I borrow your pen? / Could you lend me your pen?',
   },
   {
     topic: 'Look vs See vs Watch',
-    englishRule: '"See" = notice with eyes; "Look at" = direct eyes intentionally; "Watch" = observe moving action over time.',
-    hindiNuance: 'टीवी या मैच के लिए "watch", तस्वीर देखने के लिए "look at", और अचानक दिखने के लिए "see"।',
+    rule: '"See" = notice with eyes; "Look at" = direct eyes intentionally; "Watch" = observe moving action over time.',
+    easyTip: 'Watch a movie/match (moving), look at a photo (still), see a bird accidentally.',
     example: 'I saw a bird, looked closely at its wings, and watched it fly away.',
   },
 ];

@@ -10,10 +10,10 @@ export const GRAMMAR_TOPICS: GrammarTopicMeta[] = [
       'Use Present Perfect ("have/has + V3") for past actions connected to now, without a finished past time word.',
       'Use Past Simple ("V2") when a specific past time is mentioned ("yesterday", "in 2022").',
     ],
-    hindiTip: 'Hindi के "मैं जा चुका हूँ" में अगर समय (जैसे "कल") दिया हो तो English में Past Simple ("I went yesterday") लगेगा, Present Perfect नहीं।',
+    quickTip: 'If you name a finished time like "yesterday" or "last week", always use Past Simple ("I went"), never Present Perfect ("I have gone").',
     examples: [
       { incorrect: 'I have seen him yesterday.', correct: 'I saw him yesterday.', note: '"Yesterday" requires Past Simple.' },
-      { correct: 'She has lived in Pune since 2021.', note: 'Action started in the past and continues now.' },
+      { correct: 'She has lived in Bengaluru since 2021.', note: 'Action started in the past and continues now.' },
     ],
   },
   {
@@ -25,7 +25,7 @@ export const GRAMMAR_TOPICS: GrammarTopicMeta[] = [
       'Use "the" when both speaker and listener know which specific noun is meant.',
       'Omit articles before plural or uncountable nouns when speaking generally ("Music heals").',
     ],
-    hindiTip: 'Sound देखें, spelling नहीं! "Honest" की शुरुआत vowel sound (ऑ) से होती है, इसलिए "an honest person" सही है।',
+    quickTip: 'Listen to the first SOUND, not the first letter! "Honest" starts with a vowel sound, so say "an honest person".',
     examples: [
       { incorrect: 'He is a honest man.', correct: 'He is an honest man.', note: 'Silent "h" produces a vowel sound.' },
       { correct: 'The book you lent me was gripping.', note: 'Refers to a specific book.' },
@@ -40,7 +40,7 @@ export const GRAMMAR_TOPICS: GrammarTopicMeta[] = [
       'Use "since" with a starting point (since Monday) and "for" with a duration (for two hours).',
       'Avoid unnecessary prepositions after verbs like "discuss", "order", or "emphasize".',
     ],
-    hindiTip: '"Discuss about" गलत है; "discuss" के अंदर ही "के बारे में" का अर्थ शामिल है।',
+    quickTip: 'Never add "about" after "discuss"—just say "discuss the plan" directly.',
     examples: [
       { incorrect: 'We will discuss about the budget.', correct: 'We will discuss the budget.', note: '"Discuss" takes a direct object.' },
       { correct: 'The meeting starts at 10 AM on Monday in July.', note: 'Time scale: at < on < in.' },
@@ -55,7 +55,7 @@ export const GRAMMAR_TOPICS: GrammarTopicMeta[] = [
       '"Everyone", "each", "neither", and "someone" always take a singular verb.',
       'With "neither...nor" and "either...or", the verb agrees with the closer subject.',
     ],
-    hindiTip: '"One of my friends" के बाद noun plural ("friends") होता है, लेकिन main subject "One" singular है, इसलिए verb singular ("is") होगा।',
+    quickTip: 'In "One of my friends", the plural word "friends" is inside "of..."; the real subject is "One" (singular), so use "is".',
     examples: [
       { incorrect: 'One of my colleagues are relocating.', correct: 'One of my colleagues is relocating.', note: '"One" is the true subject.' },
       { correct: 'Neither the manager nor the interns were informed.', note: 'Verb matches closer plural subject "interns".' },
@@ -70,7 +70,7 @@ export const GRAMMAR_TOPICS: GrammarTopicMeta[] = [
       'Passive: be + past participle ("The app was launched by the team").',
       'Use Passive in formal reports, news, or when the doer is unknown or less important.',
     ],
-    hindiTip: 'Passive voice में हमेशा Verb की 3rd form (V3) और समय के अनुसार "be" का रूप (is/was/been/being) आता है।',
+    quickTip: 'Every passive verb needs two pieces: a form of "be" (is/was/been/being) + Past Participle (V3).',
     examples: [
       { correct: 'The quarterly report is reviewed every Friday.', note: 'Focuses on the report rather than who reviews it.' },
       { correct: 'A new policy has been introduced by HR.', note: 'Present perfect passive.' },
@@ -85,7 +85,7 @@ export const GRAMMAR_TOPICS: GrammarTopicMeta[] = [
       'Time words shift: "today" -> "that day", "tomorrow" -> "the next day".',
       'Use "told + object" or "said (that)" — never "said me".',
     ],
-    hindiTip: '"He told to me" गलत है; "told" के बाद सीधे object ("He told me") आता है।',
+    quickTip: 'Never say "told to me" or "said me". Say "told me" (with person) or "said that" (without person).',
     examples: [
       { incorrect: 'She said me that she is busy.', correct: 'She told me that she was busy.', note: '"Told" takes an object; present shifts to past.' },
       { correct: 'He asked whether I had finished the draft.', note: 'Yes/No questions use if/whether without "do".' },
@@ -100,7 +100,7 @@ export const GRAMMAR_TOPICS: GrammarTopicMeta[] = [
       '"Could" and "would" sound much more polite in professional requests than "can" or "want".',
       '"Must" expresses strong certainty or obligation; "have to" expresses external rules.',
     ],
-    hindiTip: 'Modal verb के बाद कभी "to" या "-s/-ed" नहीं जुड़ता। "Could you please..." ऑफिस के लिए सबसे अच्छा polite तरीका है।',
+    quickTip: 'Never put "to" or "-s/-ed" after a modal verb. "Could you please..." is the cleanest polite starter.',
     examples: [
       { incorrect: 'You should to check the attachment.', correct: 'You should check the attachment.', note: 'No "to" after modal verbs.' },
       { correct: 'Would you mind sharing the slides?', note: 'Polite workplace phrasing.' },
@@ -115,7 +115,7 @@ export const GRAMMAR_TOPICS: GrammarTopicMeta[] = [
       'Second Conditional (Imaginary present): If + Past Simple (or "were"), ... would + V1.',
       'Third Conditional (Unreal past): If + had + V3, ... would have + V3.',
     ],
-    hindiTip: '"If" वाले हिस्से में "will" या "would" न लगाएं ("If it rains", न कि "If it will rain")।',
+    quickTip: 'Never put "will" or "would" inside the "if" part of a sentence ("If it rains", not "If it will rain").',
     examples: [
       { incorrect: 'If I will get time, I will call you.', correct: 'If I get time, I will call you.', note: 'First conditional uses Present Simple in the if-clause.' },
       { correct: 'If I had known earlier, I would have joined.', note: 'Third conditional for past hypotheticals.' },
@@ -130,7 +130,7 @@ export const GRAMMAR_TOPICS: GrammarTopicMeta[] = [
       'Avoid comma splices: join two complete sentences with a conjunction (", but"), semicolon (";"), or period.',
       'Avoid double connectors: use either "Although" OR "but", never both in one sentence.',
     ],
-    hindiTip: 'Hindi के "हालांकि ... लेकिन" की तरह English में "Although ... but" एक साथ नहीं लगाते। सिर्फ "Although ..., ..." लिखें।',
+    quickTip: 'Choose one connector per pair: use "Although" alone OR "but" alone—never both in the same sentence.',
     examples: [
       { incorrect: 'Although he was tired, but he finished the report.', correct: 'Although he was tired, he finished the report.', note: 'Do not pair "although" with "but".' },
       { correct: 'Because the traffic was heavy, we left thirty minutes early.', note: 'Clean subordinate + main clause.' },
@@ -149,7 +149,7 @@ export const GRAMMAR_QUESTIONS: GrammarQuestion[] = [
     options: ['go', 'goes', 'is going', 'has gone'],
     answer: 'goes',
     explanation: 'Routine habits take the Present Simple. With singular third-person "She", add "-es" -> "goes".',
-    explanationHindi: 'नियमित आदतों के लिए Present Simple का उपयोग होता है, और "She" के साथ verb में "-es" लगता है।',
+    quickTip: 'For daily routines with he/she/it, add -s or -es to the verb.',
   },
   {
     id: 'g-tenses-2',
@@ -159,7 +159,7 @@ export const GRAMMAR_QUESTIONS: GrammarQuestion[] = [
     prompt: 'We ___ (watch) a documentary when the power went out.',
     answer: 'were watching',
     explanation: 'Use Past Continuous ("were watching") for an ongoing past action interrupted by a Past Simple event.',
-    explanationHindi: 'जब अतीत में कोई काम चल रहा था और बीच में कुछ हुआ, तो "were watching" (Past Continuous) लगता है।',
+    quickTip: 'Ongoing past background action = was/were + -ing.',
   },
   {
     id: 'g-tenses-3',
@@ -170,7 +170,7 @@ export const GRAMMAR_QUESTIONS: GrammarQuestion[] = [
     options: ['have sent', 'sent', 'had send', 'was send'],
     answer: 'sent',
     explanation: 'Specific finished time ("last Tuesday") requires Past Simple ("sent"), not Present Perfect.',
-    explanationHindi: '"Last Tuesday" निश्चित बीता समय है, इसलिए Past Simple "sent" सही है।',
+    quickTip: 'Finished past time words (yesterday, last week, in 2020) -> use simple past V2.',
   },
   {
     id: 'g-tenses-4',
@@ -181,7 +181,7 @@ export const GRAMMAR_QUESTIONS: GrammarQuestion[] = [
     options: ['will wait', 'have waited', 'will have been waiting', 'waited'],
     answer: 'will have been waiting',
     explanation: 'Future Perfect Continuous highlights how long an action will have continued up to a future point.',
-    explanationHindi: 'भविष्य के किसी समय तक कोई कार्य कितनी देर से चल रहा होगा, इसके लिए "will have been waiting" उपयोग होता है।',
+    quickTip: '"By the time..." + duration ("for 40 minutes") calls for "will have been + -ing".',
   },
 
   // Articles
@@ -194,7 +194,7 @@ export const GRAMMAR_QUESTIONS: GrammarQuestion[] = [
     options: ['a', 'an', 'the', 'no article'],
     answer: 'an',
     explanation: '"Hour" begins with a silent "h" and a vowel sound, so use "an".',
-    explanationHindi: '"Hour" का उच्चारण vowel sound से शुरू होता है, इसलिए "an hour" सही है।',
+    quickTip: 'Pick a/an based on sound: "hour" sounds like "our" -> "an hour".',
   },
   {
     id: 'g-art-2',
@@ -205,7 +205,7 @@ export const GRAMMAR_QUESTIONS: GrammarQuestion[] = [
     options: ['a / an', 'an / a', 'an / an', 'a / a'],
     answer: 'an / a',
     explanation: '"MBA" starts with an "em" vowel sound ("an MBA"), while "university" starts with a "yoo" consonant sound ("a university").',
-    explanationHindi: '"MBA" की ध्वनि "एम" (vowel) है इसलिए "an", और "university" की ध्वनि "यू" (consonant) है इसलिए "a"।',
+    quickTip: '"MBA" starts with an "em" vowel sound -> an; "university" starts with a "yoo" sound -> a.',
   },
   {
     id: 'g-art-3',
@@ -215,7 +215,7 @@ export const GRAMMAR_QUESTIONS: GrammarQuestion[] = [
     prompt: '___ patience is essential when learning a new language. (Write "a", "an", "the", or "none")',
     answer: 'none',
     explanation: 'Abstract uncountable nouns used in a general sense take zero article.',
-    explanationHindi: 'सामान्य अर्थ में abstract nouns (जैसे patience, honesty) से पहले कोई article नहीं लगता।',
+    quickTip: 'General qualities like patience, honesty, or courage need no article.',
   },
 
   // Prepositions
@@ -228,7 +228,7 @@ export const GRAMMAR_QUESTIONS: GrammarQuestion[] = [
     options: ['on / at', 'at / on', 'in / on', 'at / in'],
     answer: 'at / on',
     explanation: 'Use "at" for exact clock times and "on" for days of the week.',
-    explanationHindi: 'सटीक समय के लिए "at" और दिन के नाम के लिए "on" का प्रयोग होता है।',
+    quickTip: 'Clock time -> at; day/date -> on; month/year -> in.',
   },
   {
     id: 'g-prep-2',
@@ -239,7 +239,7 @@ export const GRAMMAR_QUESTIONS: GrammarQuestion[] = [
     options: ['since', 'from', 'for', 'during'],
     answer: 'for',
     explanation: 'Use "for" with durations ("three days"), and "since" with a starting point.',
-    explanationHindi: 'अवधि (duration) बताने के लिए "for" का उपयोग होता है।',
+    quickTip: 'Countable length of time (3 days, 2 hours) -> "for". Starting point (Monday, 9 AM) -> "since".',
   },
   {
     id: 'g-prep-3',
@@ -249,7 +249,7 @@ export const GRAMMAR_QUESTIONS: GrammarQuestion[] = [
     prompt: 'The committee emphasized ___ the need for transparent communication. (Type the needed word or "none")',
     answer: 'none',
     explanation: '"Emphasize" is a transitive verb and does not take "on" after it.',
-    explanationHindi: '"Emphasize" के बाद "on" नहीं लगाया जाता।',
+    quickTip: 'Say "emphasize the need", not "emphasize on the need".',
   },
 
   // Subject-Verb Agreement
@@ -262,7 +262,7 @@ export const GRAMMAR_QUESTIONS: GrammarQuestion[] = [
     options: ['are', 'were', 'is', 'have been'],
     answer: 'is',
     explanation: 'Indefinite pronouns like "everyone" and "someone" are grammatically singular.',
-    explanationHindi: '"Everyone" हमेशा singular माना जाता है, इसलिए "is" सही है।',
+    quickTip: 'Words ending in -one or -body (everyone, somebody) always take a singular verb.',
   },
   {
     id: 'g-sva-2',
@@ -273,7 +273,7 @@ export const GRAMMAR_QUESTIONS: GrammarQuestion[] = [
     options: ['are', 'is', 'were', 'have'],
     answer: 'is',
     explanation: 'The head noun is "quality" (singular), not "recordings".',
-    explanationHindi: 'मुख्य subject "quality" (singular) है, "recordings" नहीं।',
+    quickTip: 'Cover up "of these audio recordings"—"The quality IS remarkable".',
   },
   {
     id: 'g-sva-3',
@@ -284,7 +284,7 @@ export const GRAMMAR_QUESTIONS: GrammarQuestion[] = [
     options: ['was', 'were', 'is', 'has been'],
     answer: 'were',
     explanation: 'With "neither...nor", the verb agrees with the nearest noun ("developers", plural).',
-    explanationHindi: '"Neither...nor" में verb पास वाले subject ("developers") के अनुसार लगता है।',
+    quickTip: 'With neither/nor and either/or, match the verb to the noun right next to it.',
   },
 
   // Active & Passive
@@ -297,7 +297,7 @@ export const GRAMMAR_QUESTIONS: GrammarQuestion[] = [
     options: ['sends', 'is sent', 'was send', 'sending'],
     answer: 'is sent',
     explanation: 'The newsletter receives the action, so Present Simple Passive ("is sent") is needed.',
-    explanationHindi: 'Newsletter खुद नहीं भेजता बल्कि भेजा जाता है, इसलिए Passive "is sent" होगा।',
+    quickTip: 'A newsletter cannot send itself—use passive "is sent".',
   },
   {
     id: 'g-ap-2',
@@ -307,7 +307,7 @@ export const GRAMMAR_QUESTIONS: GrammarQuestion[] = [
     prompt: 'Convert to passive: "The team completed the audit." -> The audit ___ by the team.',
     answer: 'was completed',
     explanation: 'Past Simple active converts to "was/were + past participle".',
-    explanationHindi: 'Past Simple का Passive रूप "was completed" होता है।',
+    quickTip: 'Simple past passive = was/were + V3.',
   },
   {
     id: 'g-ap-3',
@@ -318,7 +318,7 @@ export const GRAMMAR_QUESTIONS: GrammarQuestion[] = [
     options: ['is being deployed', 'has deploying', 'will be deploying by', 'deployed itself'],
     answer: 'is being deployed',
     explanation: 'Present Continuous Passive ("is being + V3") describes an action currently in progress.',
-    explanationHindi: 'अभी चल रहे passive कार्य के लिए "is being + V3" का प्रयोग होता है।',
+    quickTip: 'Ongoing passive action = is/are + being + V3.',
   },
 
   // Direct & Indirect Speech
@@ -331,7 +331,7 @@ export const GRAMMAR_QUESTIONS: GrammarQuestion[] = [
     options: ['is', 'was', 'were', 'has been'],
     answer: 'was',
     explanation: 'With past reporting verb "said", Present Continuous ("am learning") backshifts to Past Continuous ("was learning").',
-    explanationHindi: 'Reporting verb "said" भूतकाल में है, इसलिए "am" बदलकर "was" हो जाएगा।',
+    quickTip: 'Past reporting verb ("said") pushes "am/is" one step back to "was".',
   },
   {
     id: 'g-di-2',
@@ -347,7 +347,7 @@ export const GRAMMAR_QUESTIONS: GrammarQuestion[] = [
     ],
     answer: 'He told me to wait outside.',
     explanation: '"Tell" is followed directly by the person ("told me") + infinitive ("to wait").',
-    explanationHindi: '"Tell" के बाद सीधे व्यक्ति ("me") आता है, "to" नहीं।',
+    quickTip: 'Always use "told + person" (never "said + person" or "told to + person").',
   },
   {
     id: 'g-di-3',
@@ -357,7 +357,7 @@ export const GRAMMAR_QUESTIONS: GrammarQuestion[] = [
     prompt: 'Report: He asked, "Did you read the memo?" -> He asked if I ___ the memo.',
     answer: 'had read',
     explanation: 'Past Simple questions in direct speech backshift to Past Perfect ("had read") in reported speech.',
-    explanationHindi: 'Indirect speech में Past Simple प्रश्न "had + V3" में बदल जाता है।',
+    quickTip: 'Reported past questions shift from simple past to "had + V3" without "did".',
   },
 
   // Modal Verbs
@@ -370,7 +370,7 @@ export const GRAMMAR_QUESTIONS: GrammarQuestion[] = [
     options: ['must', 'might', 'could', 'would'],
     answer: 'must',
     explanation: '"Must" expresses strong legal or personal obligation.',
-    explanationHindi: 'अनिवार्य नियम या कर्तव्य के लिए "must" का प्रयोग किया जाता है।',
+    quickTip: 'Use "must" for strict rules or strong certainty.',
   },
   {
     id: 'g-mod-2',
@@ -386,7 +386,7 @@ export const GRAMMAR_QUESTIONS: GrammarQuestion[] = [
     ],
     answer: 'Could you please share the updated file?',
     explanation: '"Could you please..." is standard polite workplace English.',
-    explanationHindi: 'प्रोफेशनल ईमेल में विनम्र अनुरोध के लिए "Could you please..." सबसे बेहतर है।',
+    quickTip: '"Could you please..." softens requests without sounding weak.',
   },
   {
     id: 'g-mod-3',
@@ -396,7 +396,7 @@ export const GRAMMAR_QUESTIONS: GrammarQuestion[] = [
     prompt: 'The lights are off and nobody is answering. They ___ have left already. (certainty)',
     answer: 'must',
     explanation: '"Must have + V3" expresses a strong logical deduction about the past.',
-    explanationHindi: 'पक्के अनुमान (past certainty) के लिए "must have + V3" का उपयोग होता है।',
+    quickTip: 'When evidence makes you almost sure about the past -> "must have + V3".',
   },
 
   // Conditionals
@@ -409,7 +409,7 @@ export const GRAMMAR_QUESTIONS: GrammarQuestion[] = [
     options: ['will rain', 'rains', 'rained', 'raining'],
     answer: 'rains',
     explanation: 'In First Conditional, use Present Simple in the "if" clause, never "will".',
-    explanationHindi: 'First Conditional के "if" वाले भाग में "will" नहीं, बल्कि Present Simple ("rains") लगता है।',
+    quickTip: 'Keep "will" in the result clause, not inside the "if" clause.',
   },
   {
     id: 'g-cond-2',
@@ -420,7 +420,7 @@ export const GRAMMAR_QUESTIONS: GrammarQuestion[] = [
     options: ['am', 'were', 'will be', 'had been'],
     answer: 'were',
     explanation: 'Second Conditional uses Past Simple (traditionally "were" for all subjects) for hypothetical present situations.',
-    explanationHindi: 'काल्पनिक वर्तमान स्थिति (Second Conditional) में "were" का प्रयोग होता है।',
+    quickTip: 'For "If I...", use "were" when imagining something not true right now.',
   },
   {
     id: 'g-cond-3',
@@ -430,7 +430,7 @@ export const GRAMMAR_QUESTIONS: GrammarQuestion[] = [
     prompt: 'If they had tested the release earlier, they ___ (avoid) the outage.',
     answer: 'would have avoided',
     explanation: 'Third Conditional uses "would have + V3" for unreal past outcomes.',
-    explanationHindi: 'Third Conditional में "would have + V3" का उपयोग होता है।',
+    quickTip: '"If + had + V3" pairs with "would have + V3".',
   },
 
   // Sentence Structure
@@ -448,7 +448,7 @@ export const GRAMMAR_QUESTIONS: GrammarQuestion[] = [
     ],
     answer: 'Although he studied hard, he felt nervous.',
     explanation: 'Never pair "although" with "but", or "because" with "so", in the same sentence.',
-    explanationHindi: '"Although" के साथ "but" और "Because" के साथ "so" एक साथ नहीं लगाया जाता।',
+    quickTip: 'Use either "Although" or "but"—never both together.',
   },
   {
     id: 'g-ss-2',
@@ -464,7 +464,7 @@ export const GRAMMAR_QUESTIONS: GrammarQuestion[] = [
     ],
     answer: 'The deadline moved up, so we need to prioritize.',
     explanation: 'Two independent clauses need a coordinating conjunction (", so") or semicolon, not just a comma.',
-    explanationHindi: 'दो पूर्ण वाक्यों को सिर्फ कॉमा से नहीं जोड़ सकते; साथ में "so", "and" या semicolon चाहिए।',
+    quickTip: 'A comma alone cannot glue two full sentences—add "and/but/so" or use a period.',
   },
   {
     id: 'g-ss-3',
@@ -480,6 +480,6 @@ export const GRAMMAR_QUESTIONS: GrammarQuestion[] = [
     ],
     answer: 'Walking into the office, I noticed the new coffee machine.',
     explanation: 'The subject immediately following the introductory phrase ("I") must be the person performing the action ("Walking").',
-    explanationHindi: 'शुरुआती phrase ("Walking into the office") के तुरंत बाद वही subject ("I") आना चाहिए जो वह काम कर रहा है।',
+    quickTip: 'Whoever is doing the opening -ing action must appear right after the comma.',
   },
 ];

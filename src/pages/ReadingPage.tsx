@@ -46,7 +46,7 @@ export const ReadingPage: React.FC = () => {
       pronunciation: '',
       partOfSpeech: 'vocabulary',
       meaningEnglish: item.meaningEnglish,
-      meaningHindi: item.meaningHindi,
+      simpleNote: item.simpleNote,
       examples: [item.example],
       synonyms: [],
       antonyms: [],
@@ -106,7 +106,7 @@ export const ReadingPage: React.FC = () => {
               Reading Room
             </h2>
             <p className="text-xs text-[var(--text-muted)]">
-              Stories, news, everyday dialogues, and business passages with vocabulary &amp; sentence breakdowns.
+              Stories, news, everyday conversations, and business passages with vocabulary &amp; sentence breakdowns.
             </p>
           </div>
           <button
@@ -197,8 +197,8 @@ export const ReadingPage: React.FC = () => {
           <div className="surface-subtle rounded-xl p-4 space-y-1.5 text-xs">
             <div className="font-semibold uppercase tracking-wider text-indigo-500">Short Summary</div>
             <p className="text-sm">{activePassage.summary}</p>
-            {state.preferences.hindiSupport && (
-              <p className="text-[var(--text-muted)]">Hindi: {activePassage.summaryHindi}</p>
+            {state.preferences.easyHints && (
+              <p className="text-[var(--text-muted)]">Key Takeaway: {activePassage.takeawayTip}</p>
             )}
           </div>
 
@@ -217,8 +217,8 @@ export const ReadingPage: React.FC = () => {
                   <div key={idx} className="surface-subtle rounded-xl p-3.5 text-xs space-y-1.5">
                     <div className="font-medium italic">&ldquo;{cs.sentence}&rdquo;</div>
                     <p>{cs.simpleExplanation}</p>
-                    {state.preferences.hindiSupport && (
-                      <p className="text-[var(--text-muted)]">Hindi: {cs.hindiExplanation}</p>
+                    {state.preferences.easyHints && (
+                      <p className="text-[var(--text-muted)]">Step-by-step: {cs.easyBreakdown}</p>
                     )}
                   </div>
                 ))}
@@ -258,8 +258,8 @@ export const ReadingPage: React.FC = () => {
                       </button>
                     </div>
                     <p>{dw.meaningEnglish}</p>
-                    {state.preferences.hindiSupport && (
-                      <p className="text-[var(--text-muted)]">{dw.meaningHindi}</p>
+                    {state.preferences.easyHints && (
+                      <p className="text-[var(--text-muted)]">{dw.simpleNote}</p>
                     )}
                     <p className="italic text-[var(--text-muted)]">&ldquo;{dw.example}&rdquo;</p>
                   </div>

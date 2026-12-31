@@ -8,7 +8,7 @@ import {
   Upload,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import type { LearningLevel, ThemeMode } from '../types';
+import type { LearningLevel, NativeLanguage, ThemeMode } from '../types';
 
 export const SettingsPage: React.FC = () => {
   const {
@@ -117,19 +117,38 @@ export const SettingsPage: React.FC = () => {
               <option value="dark">Dark Mode</option>
             </select>
           </label>
+          <label className="space-y-1.5 block">
+            <span className="text-xs font-semibold text-[var(--text-muted)]">
+              Optional AI Helper Language
+            </span>
+            <select
+              value={state.preferences.nativeLanguage}
+              onChange={(e) =>
+                updatePreferences({ nativeLanguage: e.target.value as NativeLanguage })
+              }
+              className="w-full px-3.5 py-2 rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)]"
+            >
+              <option value="none">English Only (Default)</option>
+              <option value="kannada">Kannada</option>
+              <option value="tamil">Tamil</option>
+              <option value="telugu">Telugu</option>
+              <option value="malayalam">Malayalam</option>
+              <option value="hindi">Hindi</option>
+            </select>
+          </label>
         </div>
 
         <label className="flex items-center justify-between p-3.5 rounded-xl surface-subtle cursor-pointer">
           <div>
-            <div className="text-sm font-semibold">Hindi Helper Explanations</div>
+            <div className="text-sm font-semibold">Easy English Memory Hints</div>
             <div className="text-xs text-[var(--text-muted)]">
-              Keep English primary, with Hindi explanations when needed.
+              Show short plain-English memory clues and usage tips across lessons.
             </div>
           </div>
           <input
             type="checkbox"
-            checked={state.preferences.hindiSupport}
-            onChange={(e) => updatePreferences({ hindiSupport: e.target.checked })}
+            checked={state.preferences.easyHints}
+            onChange={(e) => updatePreferences({ easyHints: e.target.checked })}
             className="w-4 h-4 accent-indigo-600"
           />
         </label>

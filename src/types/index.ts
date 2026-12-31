@@ -1,5 +1,6 @@
 export type LearningLevel = 'beginner' | 'intermediate' | 'advanced';
 export type ThemeMode = 'light' | 'dark' | 'system';
+export type NativeLanguage = 'none' | 'kannada' | 'tamil' | 'telugu' | 'malayalam' | 'hindi';
 
 export type GrammarTopicId =
   | 'tenses'
@@ -17,7 +18,8 @@ export type WritingMode = 'casual' | 'professional' | 'academic' | 'email';
 export interface UserPreferences {
   level: LearningLevel;
   dailyGoalMinutes: number;
-  hindiSupport: boolean;
+  easyHints: boolean;
+  nativeLanguage: NativeLanguage;
   theme: ThemeMode;
   userName: string;
 }
@@ -28,7 +30,7 @@ export interface VocabWord {
   pronunciation: string;
   partOfSpeech: string;
   meaningEnglish: string;
-  meaningHindi: string;
+  simpleNote: string;
   examples: string[];
   synonyms: string[];
   antonyms: string[];
@@ -52,7 +54,7 @@ export interface GrammarQuestion {
   options?: string[];
   answer: string;
   explanation: string;
-  explanationHindi: string;
+  quickTip: string;
 }
 
 export interface GrammarTopicMeta {
@@ -60,7 +62,7 @@ export interface GrammarTopicMeta {
   title: string;
   shortDescription: string;
   keyRules: string[];
-  hindiTip: string;
+  quickTip: string;
   examples: { incorrect?: string; correct: string; note: string }[];
 }
 
@@ -134,17 +136,17 @@ export interface ReadingPassage {
   readMinutes: number;
   paragraphs: string[];
   summary: string;
-  summaryHindi: string;
+  takeawayTip: string;
   difficultWords: {
     word: string;
     meaningEnglish: string;
-    meaningHindi: string;
+    simpleNote: string;
     example: string;
   }[];
   complexSentences: {
     sentence: string;
     simpleExplanation: string;
-    hindiExplanation: string;
+    easyBreakdown: string;
   }[];
   questions: {
     id: string;

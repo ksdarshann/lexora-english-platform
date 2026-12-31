@@ -177,16 +177,16 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             <button
               type="button"
               onClick={() =>
-                updatePreferences({ hindiSupport: !state.preferences.hindiSupport })
+                updatePreferences({ easyHints: !state.preferences.easyHints })
               }
               className={`px-2.5 py-1 rounded-full text-xs font-medium border transition-colors ${
-                state.preferences.hindiSupport
+                state.preferences.easyHints
                   ? 'bg-indigo-500/10 border-indigo-500/30 text-indigo-600 dark:text-indigo-400'
                   : 'border-[var(--border-default)] text-[var(--text-muted)]'
               }`}
-              title="Toggle Hindi helper explanations"
+              title="Toggle Easy English memory hints"
             >
-              HI Hints: {state.preferences.hindiSupport ? 'On' : 'Off'}
+              Easy Hints: {state.preferences.easyHints ? 'On' : 'Off'}
             </button>
 
             <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full surface-subtle text-xs font-semibold">

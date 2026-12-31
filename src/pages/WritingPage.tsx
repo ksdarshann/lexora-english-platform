@@ -48,7 +48,8 @@ export const WritingPage: React.FC = () => {
         text: cleaned,
         mode,
         level: state.preferences.level,
-        hindiSupport: state.preferences.hindiSupport,
+        easyHints: state.preferences.easyHints,
+        nativeLanguage: state.preferences.nativeLanguage,
       });
       const feedback: WritingFeedback = {
         id: `wr-${Date.now()}`,
@@ -65,7 +66,7 @@ export const WritingPage: React.FC = () => {
         const offline = analyzeWritingOffline(
           cleaned,
           mode,
-          state.preferences.hindiSupport
+          state.preferences.easyHints
         );
         const feedback: WritingFeedback = {
           id: `wr-${Date.now()}`,

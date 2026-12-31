@@ -52,7 +52,7 @@ describe('storageService persistence & SM-2', () => {
       pronunciation: '/kənˈsaɪs/',
       partOfSpeech: 'adjective',
       meaningEnglish: 'Brief and clear',
-      meaningHindi: 'संक्षिप्त',
+      simpleNote: 'Short + complete in fewer words',
       examples: ['Be concise.'],
       synonyms: ['brief'],
       antonyms: ['wordy'],

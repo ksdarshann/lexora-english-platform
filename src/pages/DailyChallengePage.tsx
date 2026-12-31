@@ -83,7 +83,7 @@ export const DailyChallengePage: React.FC = () => {
     const analysis = analyzeWritingOffline(
       writingText.trim(),
       'casual',
-      state.preferences.hindiSupport
+      state.preferences.easyHints
     );
     setWritingFeedback(`${analysis.summary} Polished: "${analysis.correctedText}"`);
     updateDailyChallenge({ writingDone: true });

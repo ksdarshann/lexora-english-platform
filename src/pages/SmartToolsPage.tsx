@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import {
   COMMON_MISTAKES,
-  ENGLISH_VS_HINDI_COMPARISONS,
+  CONFUSING_WORD_PAIRS,
   IDIOMS_LIST,
   JOURNAL_PROMPTS,
   PHRASAL_VERBS_LIST,
@@ -34,7 +34,7 @@ import type { JournalEntry } from '../types';
 type SmartTab =
   | 'rewriter'
   | 'explainer'
-  | 'english-hindi'
+  | 'confusing-pairs'
   | 'mistakes'
   | 'idioms'
   | 'phrasal-verbs'
@@ -46,7 +46,7 @@ type SmartTab =
 const TABS: { id: SmartTab; label: string }[] = [
   { id: 'rewriter', label: '1. Sentence Rewriter' },
   { id: 'explainer', label: '2. Explain Sentence' },
-  { id: 'english-hindi', label: '3. English vs Hindi' },
+  { id: 'confusing-pairs', label: '3. Confusing Word Pairs' },
   { id: 'mistakes', label: '4. Common Mistakes' },
   { id: 'idioms', label: '5. Idioms & Phrases' },
   { id: 'phrasal-verbs', label: '6. Phrasal Verbs' },
@@ -84,17 +84,17 @@ export const SmartToolsPage: React.FC = () => {
   const [explainLoading, setExplainLoading] = useState(false);
   const [explainResult, setExplainResult] = useState<{
     simpleMeaning: string;
-    hindiMeaning: string;
+    memoryClue: string;
     breakdown: string[];
   } | null>(null);
 
-  // 3. English vs Hindi custom query
-  const [ehQuery, setEhQuery] = useState('');
-  const [ehLoading, setEhLoading] = useState(false);
-  const [ehCustomResult, setEhCustomResult] = useState<{
+  // 3. Confusing Pairs custom query
+  const [pairQuery, setPairQuery] = useState('');
+  const [pairLoading, setPairLoading] = useState(false);
+  const [pairCustomResult, setPairCustomResult] = useState<{
     topic: string;
-    englishRule: string;
-    hindiNuance: string;
+    rule: string;
+    easyTip: string;
     example: string;
   } | null>(null);
 
@@ -160,7 +160,7 @@ export const SmartToolsPage: React.FC = () => {
       const offline = analyzeWritingOffline(
         rewriteInput.trim(),
         'professional',
-        state.preferences.hindiSupport
+        state.preferences.easyHints
       );
       setRewriteResult({
         simple: offline.correctedText,
@@ -180,11 +180,11 @@ export const SmartToolsPage: React.FC = () => {
     try {
       const res = await requestStructuredAI<{
         simpleMeaning: string;
-        hindiMeaning: string;
+        memoryClue: string;
         breakdown: string[];
       }>({
         systemPrompt:
-          'Explain a difficult English sentence in simple English and clear Hindi. Return JSON: {"simpleMeaning":"string","hindiMeaning":"string","breakdown":["point 1","point 2"]}',
+          'Explain a difficult English sentence in very simple, clear everyday English. Return JSON: {"simpleMeaning":"string","memoryClue":"short easy takeaway","breakdown":["point 1","point 2"]}',
         userPrompt: explainInput.trim(),
       });
       setExplainResult(res);
@@ -192,11 +192,11 @@ export const SmartToolsPage: React.FC = () => {
       const words = explainInput.trim().split(/\s+/);
       setExplainResult({
         simpleMeaning: `This sentence (${words.length} words) expresses a key idea—break it into Subject + Main Verb + Supporting details to read it smoothly.`,
-        hindiMeaning:
-          'लाइव DeepSeek प्रॉक्सी उपलब्ध न होने पर स्थानीय विश्लेषण: पहले मुख्य कर्ता (subject) और क्रिया (verb) पहचानें, फिर बाकी हिस्से पढ़ें।',
+        memoryClue:
+          'Read the main who-did-what part first, then add the extra details at the end.',
         breakdown: [
           `Opening phrase: "${words.slice(0, Math.min(5, words.length)).join(' ')}..."`,
-          'Connect your Cloudflare Worker URL to get full AI clause-by-clause explanations.',
+          'Try reading each clause separately to see how they connect.',
         ],
       });
     } finally {
@@ -204,33 +204,33 @@ export const SmartToolsPage: React.FC = () => {
     }
   };
 
-  const handleEnglishVsHindi = async (e: React.FormEvent) => {
+  const handleConfusingPair = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!ehQuery.trim()) return;
-    setEhLoading(true);
+    if (!pairQuery.trim()) return;
+    setPairLoading(true);
     try {
       const res = await requestStructuredAI<{
         topic: string;
-        englishRule: string;
-        hindiNuance: string;
+        rule: string;
+        easyTip: string;
         example: string;
       }>({
         systemPrompt:
-          'Explain a confusing English expression or pair of words with Hindi nuances. Return JSON: {"topic":"string","englishRule":"string","hindiNuance":"string","example":"string"}',
-        userPrompt: ehQuery.trim(),
+          'Explain a confusing English word pair or expression in plain, easy-to-remember English. Return JSON: {"topic":"string","rule":"string","easyTip":"string","example":"string"}',
+        userPrompt: pairQuery.trim(),
       });
-      setEhCustomResult(res);
+      setPairCustomResult(res);
     } catch {
-      setEhCustomResult({
-        topic: ehQuery.trim(),
-        englishRule:
-          'Avoid translating word-for-word from Hindi; check the exact English verb-preposition pair and tense.',
-        hindiNuance:
-          'लाइव AI प्रॉक्सी से जुड़ने पर इस विषय का विस्तृत हिंदी-अंग्रेजी तुलनात्मक विश्लेषण दिखेगा।',
-        example: 'See the curated English vs Hindi cards below for common examples.',
+      setPairCustomResult({
+        topic: pairQuery.trim(),
+        rule:
+          'Check the exact verb-preposition pairing and whether the word describes an action, duration, or state.',
+        easyTip:
+          'Learn the pair inside two short real-life sentences rather than memorizing a rule alone.',
+        example: 'See the curated Confusing Word Pairs cards below for common examples.',
       });
     } finally {
-      setEhLoading(false);
+      setPairLoading(false);
     }
   };
 
@@ -253,7 +253,7 @@ export const SmartToolsPage: React.FC = () => {
       });
       feedback = { ...ai, source: 'ai' };
     } catch {
-      const offline = analyzeWritingOffline(text, 'casual', state.preferences.hindiSupport);
+      const offline = analyzeWritingOffline(text, 'casual', state.preferences.easyHints);
       feedback = {
         correctedText: offline.correctedText,
         encouragement: 'Great consistency! Daily journaling builds natural thinking in English.',
@@ -358,7 +358,7 @@ export const SmartToolsPage: React.FC = () => {
         <div className="surface-card p-5 space-y-4">
           <h2 className="text-lg font-bold">Explain This Sentence</h2>
           <p className="text-xs text-[var(--text-muted)]">
-            Paste any confusing sentence from an article, email, or book to get a plain-English + Hindi breakdown.
+            Paste any confusing sentence from an article, email, or book to get a plain, easy-English breakdown.
           </p>
           <form onSubmit={(e) => void handleExplainSentence(e)} className="space-y-3">
             <textarea
@@ -382,9 +382,9 @@ export const SmartToolsPage: React.FC = () => {
               <div>
                 <strong className="text-indigo-500">Simple Meaning:</strong> {explainResult.simpleMeaning}
               </div>
-              {state.preferences.hindiSupport && (
+              {state.preferences.easyHints && (
                 <div>
-                  <strong className="text-emerald-500">Hindi Explanation:</strong> {explainResult.hindiMeaning}
+                  <strong className="text-emerald-500">Easy Takeaway:</strong> {explainResult.memoryClue}
                 </div>
               )}
               <ul className="list-disc pl-5 text-xs text-[var(--text-muted)] space-y-1 pt-1">
@@ -397,43 +397,43 @@ export const SmartToolsPage: React.FC = () => {
         </div>
       )}
 
-      {/* 3. English vs Hindi */}
-      {activeTab === 'english-hindi' && (
+      {/* 3. Confusing Word Pairs */}
+      {activeTab === 'confusing-pairs' && (
         <div className="space-y-4">
-          <form onSubmit={(e) => void handleEnglishVsHindi(e)} className="surface-card p-5 space-y-3">
-            <h2 className="text-lg font-bold">English vs Hindi Confusion Solver</h2>
+          <form onSubmit={(e) => void handleConfusingPair(e)} className="surface-card p-5 space-y-3">
+            <h2 className="text-lg font-bold">Confusing Word Pairs Solver</h2>
             <div className="flex gap-2">
               <input
                 type="text"
-                value={ehQuery}
-                onChange={(e) => setEhQuery(e.target.value)}
+                value={pairQuery}
+                onChange={(e) => setPairQuery(e.target.value)}
                 placeholder='Ask any confusing pair (e.g., "keep vs put", "until vs unless")...'
                 className="flex-1 px-3.5 py-2 rounded-xl border border-[var(--border-default)] bg-transparent text-sm"
               />
               <button
                 type="submit"
-                disabled={ehLoading || !ehQuery.trim()}
+                disabled={pairLoading || !pairQuery.trim()}
                 className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold"
               >
-                {ehLoading ? 'Checking...' : 'Compare'}
+                {pairLoading ? 'Checking...' : 'Compare'}
               </button>
             </div>
-            {ehCustomResult && (
+            {pairCustomResult && (
               <div className="surface-subtle rounded-xl p-4 text-xs space-y-1.5">
-                <div className="font-bold text-sm">{ehCustomResult.topic}</div>
-                <p>{ehCustomResult.englishRule}</p>
-                <p className="text-indigo-500">{ehCustomResult.hindiNuance}</p>
-                <p className="italic text-[var(--text-muted)]">{ehCustomResult.example}</p>
+                <div className="font-bold text-sm">{pairCustomResult.topic}</div>
+                <p>{pairCustomResult.rule}</p>
+                <p className="text-indigo-500">{pairCustomResult.easyTip}</p>
+                <p className="italic text-[var(--text-muted)]">{pairCustomResult.example}</p>
               </div>
             )}
           </form>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {ENGLISH_VS_HINDI_COMPARISONS.map((item) => (
+            {CONFUSING_WORD_PAIRS.map((item) => (
               <div key={item.topic} className="surface-card p-5 space-y-2 text-xs">
                 <h3 className="font-bold text-base text-indigo-500">{item.topic}</h3>
-                <p>{item.englishRule}</p>
-                <div className="surface-subtle rounded-xl p-3">{item.hindiNuance}</div>
+                <p>{item.rule}</p>
+                <div className="surface-subtle rounded-xl p-3">{item.easyTip}</div>
                 <p className="italic text-[var(--text-muted)]">Example: {item.example}</p>
               </div>
             ))}
@@ -461,8 +461,8 @@ export const SmartToolsPage: React.FC = () => {
                 </button>
               </div>
               <p>{m.explanation}</p>
-              {state.preferences.hindiSupport && (
-                <p className="text-[var(--text-muted)]">Hindi: {m.hindi}</p>
+              {state.preferences.easyHints && (
+                <p className="text-[var(--text-muted)]">Tip: {m.tip}</p>
               )}
             </div>
           ))}
@@ -486,8 +486,8 @@ export const SmartToolsPage: React.FC = () => {
                 </button>
               </div>
               <p className="text-sm">{item.meaning}</p>
-              {state.preferences.hindiSupport && (
-                <p className="text-[var(--text-muted)]">Hindi: {item.hindi}</p>
+              {state.preferences.easyHints && (
+                <p className="text-[var(--text-muted)]">When to use: {item.usageNote}</p>
               )}
               <div className="surface-subtle rounded-xl p-2.5 italic">{item.example}</div>
             </div>
@@ -512,8 +512,8 @@ export const SmartToolsPage: React.FC = () => {
                 </button>
               </div>
               <p className="text-sm">{pv.meaning}</p>
-              {state.preferences.hindiSupport && (
-                <p className="text-[var(--text-muted)]">Hindi: {pv.hindi}</p>
+              {state.preferences.easyHints && (
+                <p className="text-[var(--text-muted)]">Usage note: {pv.usageNote}</p>
               )}
               <div className="surface-subtle rounded-xl p-2.5 italic">{pv.example}</div>
             </div>

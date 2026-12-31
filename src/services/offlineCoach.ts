@@ -57,7 +57,6 @@ export function getDailyChallengeBundle(dateISO: string): DailyChallengeBundle {
       .slice(idx, idx + 3)
       .map((w) => w.meaningEnglish);
     const allOptions = [word.meaningEnglish, ...distractors];
-    // Deterministic rotation
     const rot = (seed + idx) % allOptions.length;
     const rotated = [...allOptions.slice(rot), ...allOptions.slice(0, rot)];
     return {
@@ -87,7 +86,7 @@ export function getDailyChallengeBundle(dateISO: string): DailyChallengeBundle {
 export function analyzeWritingOffline(
   text: string,
   mode: WritingMode,
-  hindiSupport: boolean
+  easyHints: boolean
 ): Omit<WritingFeedback, 'id' | 'date' | 'mode' | 'originalText' | 'source'> {
   let corrected = text.trim().replace(/\s{2,}/g, ' ');
   const corrections: WritingCorrection[] = [];
@@ -210,10 +209,10 @@ export function analyzeWritingOffline(
   const summary =
     corrections.length === 0
       ? `Clean ${mode} draft! Your sentence structure looks solid.${
-          hindiSupport ? ' (बढ़िया! वाक्य संरचना साफ और सही है।)' : ''
-        } Connect the DeepSeek proxy for deeper stylistic nuances.`
+          easyHints ? ' Tip: Read it aloud once to check flow and rhythm.' : ''
+        }`
       : `Found ${corrections.length} area(s) to polish for clearer ${mode} English.${
-          hindiSupport ? ' (सुझाए गए बदलावों से आपका वाक्य और अधिक स्वाभाविक लगेगा।)' : ''
+          easyHints ? ' Tip: Shorter sentences with clear verbs make writing easier to read.' : ''
         }`;
 
   return {
@@ -228,7 +227,7 @@ export function analyzeWritingOffline(
 export function generateOfflineTutorReply(
   userPrompt: string,
   level: LearningLevel,
-  hindiSupport: boolean
+  easyHints: boolean
 ): string {
   const lower = userPrompt.toLowerCase();
 
@@ -241,7 +240,7 @@ export function generateOfflineTutorReply(
       `• **Needs adjustment:** "${matchedMistake.incorrect}"`,
       `• **Natural English:** "${matchedMistake.correct}"`,
       `• **Why:** ${matchedMistake.explanation}`,
-      hindiSupport ? `• **Hindi Tip:** ${matchedMistake.hindi}` : '',
+      easyHints ? `• **Memory Tip:** ${matchedMistake.tip}` : '',
       `\nWant 2 more examples or a quick quiz on this?`,
     ]
       .filter(Boolean)
@@ -253,7 +252,7 @@ export function generateOfflineTutorReply(
       `No problem at all—let's keep it super simple (${level} level):`,
       `1. Focus on **Subject + Verb + Object** first ("I reviewed the document").`,
       `2. Use short sentences instead of joining everything with "and" or "but".`,
-      hindiSupport ? `3. **Hindi Hint:** पहले छोटा और सीधा वाक्य बनाएं, फिर उसमें समय या कारण जोड़ें।` : '',
+      easyHints ? `3. **Easy Rule:** Start with who did the action, then the action, then the rest.` : '',
       `\nPaste any single sentence you find confusing and I will break it down word by word!`,
     ]
       .filter(Boolean)
@@ -266,20 +265,19 @@ export function generateOfflineTutorReply(
       `1. **Casual:** "Could you give me a quick hand with this?"`,
       `2. **Workplace:** "I will share an updated timeline by 4 PM."`,
       `3. **Expressing opinion:** "From my perspective, consistency matters more than speed."`,
-      hindiSupport ? `\n**Hindi Tip:** ऑफिस में हमेशा सीधे आदेश के बजाय "Could you..." या "Would you mind..." का प्रयोग करें।` : '',
+      easyHints ? `\n**Easy Tip:** In workplace messages, "Could you..." sounds much friendlier than a direct command.` : '',
     ]
       .filter(Boolean)
       .join('\n');
   }
 
   return [
-    `I am currently running in **Built-in Practice Mode** (DeepSeek Worker proxy not connected yet), so here is structured guidance based on your message:`,
-    `• **Practice Tip (${level}):** Try expressing your main idea in one clear sentence, then read it aloud once.`,
+    `I am currently running in **Built-in Practice Mode**, so here is structured guidance based on your message:`,
+    `• **Practice Tip (${level}):** Express your main idea in one short, clear sentence first, then read it aloud once.`,
     `• **Quick Check:** Watch out for articles (*a/an/the*), prepositions (*at/on/in*), and verb tense consistency.`,
-    hindiSupport
-      ? `• **Hindi Note:** किसी भी अंग्रेजी वाक्य को शब्द-दर-शब्द हिंदी से अनुवाद न करें; पहले सही क्रिया (verb) और समय (tense) चुनें।`
+    easyHints
+      ? `• **Memory Clue:** Think directly in simple English phrases instead of translating word-for-word.`
       : '',
-    `\nTip: Configure \`VITE_AI_PROXY_URL\` with your Cloudflare Worker to unlock live streaming DeepSeek conversations!`,
   ]
     .filter(Boolean)
     .join('\n');
@@ -350,7 +348,7 @@ export function buildPersonalLearningPlan(state: UserProgressState) {
       title: savedCount < 5 ? 'Build Your Personal Vocabulary Deck' : 'Review Due Spaced-Repetition Cards',
       reason:
         savedCount < 5
-          ? 'Save at least 5 useful words with Hindi & English examples to start spaced repetition.'
+          ? 'Save at least 5 useful words with simple English notes & examples to start spaced repetition.'
           : `You have ${savedCount} saved words in your personal deck.`,
       duration: '4 mins',
       path: '/vocabulary',

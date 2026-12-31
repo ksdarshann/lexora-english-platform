@@ -216,10 +216,10 @@ export const GrammarPage: React.FC = () => {
             </ul>
           </div>
 
-          {state.preferences.hindiSupport && (
+          {state.preferences.easyHints && (
             <div className="rounded-xl p-3 bg-indigo-500/10 border border-indigo-500/20 text-xs space-y-1">
-              <div className="font-semibold text-indigo-600 dark:text-indigo-400">Hindi Tip</div>
-              <p>{topicMeta.hindiTip}</p>
+              <div className="font-semibold text-indigo-600 dark:text-indigo-400">Easy Memory Tip</div>
+              <p>{topicMeta.quickTip}</p>
             </div>
           )}
 
@@ -376,8 +376,8 @@ export const GrammarPage: React.FC = () => {
                     )}
                   </div>
                   <p>{currentQ.explanation}</p>
-                  {state.preferences.hindiSupport && (
-                    <p className="text-[var(--text-muted)]">Hindi: {currentQ.explanationHindi}</p>
+                  {state.preferences.easyHints && (
+                    <p className="text-[var(--text-muted)]">Memory Tip: {currentQ.quickTip}</p>
                   )}
                 </div>
               )}

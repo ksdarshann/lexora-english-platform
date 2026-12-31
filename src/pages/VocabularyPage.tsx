@@ -61,7 +61,7 @@ export const VocabularyPage: React.FC = () => {
         !q ||
         w.word.toLowerCase().includes(q) ||
         w.meaningEnglish.toLowerCase().includes(q) ||
-        w.meaningHindi.toLowerCase().includes(q);
+        w.simpleNote.toLowerCase().includes(q);
       return matchesLevel && matchesQuery;
     });
   }, [levelFilter, searchQuery]);
@@ -105,6 +105,7 @@ export const VocabularyPage: React.FC = () => {
       const res = await lookupVocabularyWordWithAI({
         word: query,
         level: state.preferences.level,
+        nativeLanguage: state.preferences.nativeLanguage,
       });
       setLookupResult(res);
     } catch (err) {
@@ -166,8 +167,8 @@ export const VocabularyPage: React.FC = () => {
             <p className="mt-1 text-sm text-[var(--text-primary)]">{w.meaningEnglish}</p>
           </div>
           <div className="surface-subtle rounded-xl p-3">
-            <div className="font-semibold text-[var(--text-muted)]">Hindi Meaning</div>
-            <p className="mt-1 text-sm text-[var(--text-primary)]">{w.meaningHindi}</p>
+            <div className="font-semibold text-[var(--text-muted)]">Easy Memory Clue</div>
+            <p className="mt-1 text-sm text-[var(--text-primary)]">{w.simpleNote}</p>
           </div>
         </div>
 
@@ -218,8 +219,8 @@ export const VocabularyPage: React.FC = () => {
             </button>
           </div>
           <p className="text-sm">{wordOfTheDay.meaningEnglish}</p>
-          {state.preferences.hindiSupport && (
-            <p className="text-xs text-[var(--text-muted)]">Hindi: {wordOfTheDay.meaningHindi}</p>
+          {state.preferences.easyHints && (
+            <p className="text-xs text-[var(--text-muted)]">Tip: {wordOfTheDay.simpleNote}</p>
           )}
         </div>
         <button
@@ -267,7 +268,7 @@ export const VocabularyPage: React.FC = () => {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search word, English meaning, or Hindi..."
+                placeholder="Search word, meaning, or memory clue..."
                 className="w-full pl-10 pr-4 py-2.5 rounded-xl surface-card text-sm focus:outline-none focus:border-indigo-500"
               />
             </div>
@@ -348,7 +349,7 @@ export const VocabularyPage: React.FC = () => {
                 {flipped ? (
                   <div className="space-y-2 pt-2 text-sm">
                     <p className="font-medium">{activeFlashcard.meaningEnglish}</p>
-                    <p className="text-xs text-[var(--text-muted)]">{activeFlashcard.meaningHindi}</p>
+                    <p className="text-xs text-[var(--text-muted)]">{activeFlashcard.simpleNote}</p>
                     <p className="text-xs italic text-indigo-500">
                       &ldquo;{activeFlashcard.examples[0]}&rdquo;
                     </p>

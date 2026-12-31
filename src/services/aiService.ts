@@ -2,6 +2,7 @@ import type {
   GrammarQuestion,
   GrammarTopicId,
   LearningLevel,
+  NativeLanguage,
   ReadingPassage,
   VocabWord,
   WritingFeedback,
@@ -37,6 +38,16 @@ export function getProxyBaseUrl(): string {
 export function isProxyConfigured(): boolean {
   const url = getProxyBaseUrl();
   return url.length > 0 && (url.startsWith('http://') || url.startsWith('https://'));
+}
+
+function getLanguageInstruction(nativeLanguage: NativeLanguage, easyHints: boolean): string {
+  if (nativeLanguage !== 'none') {
+    const label = nativeLanguage.charAt(0).toUpperCase() + nativeLanguage.slice(1);
+    return `Keep English as the primary teaching language, and add a brief, helpful ${label} note in parentheses when explaining tricky nuances.`;
+  }
+  return easyHints
+    ? 'Teach in clear, simple everyday English and include a short memory tip when helpful.'
+    : 'Teach concisely in natural English.';
 }
 
 export async function checkProxyHealth(): Promise<AIServiceStatus> {
@@ -106,7 +117,8 @@ async function handleErrorResponse(res: Response): Promise<never> {
 export async function streamTutorChat(params: {
   messages: ChatPayloadMessage[];
   level: LearningLevel;
-  hindiSupport: boolean;
+  easyHints: boolean;
+  nativeLanguage: NativeLanguage;
   onToken: (partialText: string) => void;
   signal?: AbortSignal;
 }): Promise<{ text: string; source: 'ai' | 'offline' }> {
@@ -122,9 +134,7 @@ export async function streamTutorChat(params: {
     `The learner is currently at the ${params.level} level.`,
     'Keep explanations clear, structured, and easy to understand.',
     'Always give practical examples and natural everyday alternatives when correcting sentences.',
-    params.hindiSupport
-      ? 'When helpful (especially for confusing concepts or nuance), include a brief, clear Hindi note in parentheses or a short "Hindi tip" line, while keeping English as the primary teaching language.'
-      : 'Teach exclusively in clear, accessible English.',
+    getLanguageInstruction(params.nativeLanguage, params.easyHints),
   ].join(' ');
 
   try {
@@ -145,7 +155,10 @@ export async function streamTutorChat(params: {
 
     const contentType = res.headers.get('content-type') ?? '';
     if (!contentType.includes('text/event-stream') || !res.body) {
-      const json = (await res.json()) as { content?: string; choices?: { message?: { content?: string } }[] };
+      const json = (await res.json()) as {
+        content?: string;
+        choices?: { message?: { content?: string } }[];
+      };
       const text = json.content ?? json.choices?.[0]?.message?.content ?? '';
       if (!text.trim()) {
         throw new AIServiceError('The AI service returned an empty response.', 'empty');
@@ -263,12 +276,11 @@ export async function analyzeWritingWithAI(params: {
   text: string;
   mode: WritingMode;
   level: LearningLevel;
-  hindiSupport: boolean;
+  easyHints: boolean;
+  nativeLanguage: NativeLanguage;
 }): Promise<Omit<WritingFeedback, 'id' | 'date' | 'mode' | 'originalText' | 'source'>> {
   return requestStructuredAI({
-    systemPrompt: `You are an expert English writing coach. Analyze the user's ${params.mode} writing for a ${params.level} learner. ${
-      params.hindiSupport ? 'Include short Hindi notes in explanations where helpful.' : ''
-    } Return JSON matching:
+    systemPrompt: `You are an expert English writing coach. Analyze the user's ${params.mode} writing for a ${params.level} learner. ${getLanguageInstruction(params.nativeLanguage, params.easyHints)} Return JSON matching:
 {
   "correctedText": "string",
   "readabilityScore": number (0-100),
@@ -285,7 +297,8 @@ export async function getSpeakingPartnerReplyWithAI(params: {
   userTranscript: string;
   history: { role: 'user' | 'partner'; text: string }[];
   level: LearningLevel;
-  hindiSupport: boolean;
+  easyHints: boolean;
+  nativeLanguage: NativeLanguage;
 }): Promise<{
   partnerReply: string;
   correction: string;
@@ -293,9 +306,7 @@ export async function getSpeakingPartnerReplyWithAI(params: {
   tip: string;
 }> {
   return requestStructuredAI({
-    systemPrompt: `You are a friendly English conversation partner practicing the scenario "${params.scenarioTitle}" with a ${params.level} learner. ${
-      params.hindiSupport ? 'Add a concise Hindi tip if helpful.' : ''
-    } Note: you only receive a speech-to-text transcript, NOT audio acoustics, so focus feedback on grammar, phrasing, clarity, and naturalness—never pretend to score acoustic pronunciation. Return JSON:
+    systemPrompt: `You are a friendly English conversation partner practicing the scenario "${params.scenarioTitle}" with a ${params.level} learner. ${getLanguageInstruction(params.nativeLanguage, params.easyHints)} Note: you only receive a speech-to-text transcript, NOT audio acoustics, so focus feedback on grammar, phrasing, clarity, and naturalness—never pretend to score acoustic pronunciation. Return JSON:
 {
   "partnerReply": "string (natural next conversational turn + 1 follow-up question)",
   "correction": "string (gentle correction or 'Looks great! No grammar errors.')",
@@ -327,7 +338,7 @@ export async function generateGrammarQuestionsWithAI(params: {
       "options": ["opt1", "opt2", "opt3", "opt4"],
       "answer": "string",
       "explanation": "string",
-      "explanationHindi": "string"
+      "quickTip": "short memory rule in simple English"
     }
   ]
 }`,
@@ -343,15 +354,20 @@ export async function generateGrammarQuestionsWithAI(params: {
 export async function lookupVocabularyWordWithAI(params: {
   word: string;
   level: LearningLevel;
+  nativeLanguage: NativeLanguage;
 }): Promise<VocabWord> {
+  const extraLang =
+    params.nativeLanguage !== 'none'
+      ? `Provide a brief ${params.nativeLanguage} translation + easy memory clue in "simpleNote".`
+      : 'Provide an easy everyday synonym or memory clue in "simpleNote".';
   const res = await requestStructuredAI<Omit<VocabWord, 'id'>>({
-    systemPrompt: `You are an English-Hindi vocabulary teacher. Explain the requested English word clearly for a ${params.level} learner. Return JSON:
+    systemPrompt: `You are an English vocabulary teacher. Explain the requested English word clearly for a ${params.level} learner. ${extraLang} Return JSON:
 {
   "word": "string",
   "pronunciation": "/IPA/",
   "partOfSpeech": "noun|verb|adjective|adverb|phrase",
   "meaningEnglish": "simple English definition",
-  "meaningHindi": "clear Hindi meaning in Devanagari",
+  "simpleNote": "short everyday memory tip or easier way to remember",
   "examples": ["sentence 1", "sentence 2"],
   "synonyms": ["syn1", "syn2", "syn3"],
   "antonyms": ["ant1", "ant2"],
@@ -371,7 +387,7 @@ export async function generateReadingPassageWithAI(params: {
   level: LearningLevel;
 }): Promise<ReadingPassage> {
   const res = await requestStructuredAI<Omit<ReadingPassage, 'id'>>({
-    systemPrompt: `Write an engaging English reading passage (${params.category}, ${params.level} level, 3-4 paragraphs) with Hindi-friendly vocabulary support and 3 comprehension questions. Return JSON:
+    systemPrompt: `Write an engaging English reading passage (${params.category}, ${params.level} level, 3-4 paragraphs) with plain-English vocabulary support and 3 comprehension questions. Return JSON:
 {
   "title": "string",
   "category": "${params.category}",
@@ -379,9 +395,9 @@ export async function generateReadingPassageWithAI(params: {
   "readMinutes": 3,
   "paragraphs": ["p1", "p2", "p3"],
   "summary": "string",
-  "summaryHindi": "string",
-  "difficultWords": [{"word": "string", "meaningEnglish": "string", "meaningHindi": "string", "example": "string"}],
-  "complexSentences": [{"sentence": "string", "simpleExplanation": "string", "hindiExplanation": "string"}],
+  "takeawayTip": "1-sentence practical English takeaway",
+  "difficultWords": [{"word": "string", "meaningEnglish": "string", "simpleNote": "easier synonym or clue", "example": "string"}],
+  "complexSentences": [{"sentence": "string", "simpleExplanation": "string", "easyBreakdown": "step-by-step plain English breakdown"}],
   "questions": [{"id": "q1", "question": "string", "options": ["a","b","c","d"], "answer": "exact option text", "explanation": "string"}]
 }`,
     userPrompt: `Create a fresh ${params.level} ${params.category} passage.`,

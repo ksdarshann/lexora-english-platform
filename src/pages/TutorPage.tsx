@@ -68,7 +68,8 @@ export const TutorPage: React.FC = () => {
           content: m.content,
         })),
         level: state.preferences.level,
-        hindiSupport: state.preferences.hindiSupport,
+        easyHints: state.preferences.easyHints,
+        nativeLanguage: state.preferences.nativeLanguage,
         onToken: (partial) => setStreamingText(partial),
         signal: controller.signal,
       });
@@ -102,7 +103,7 @@ export const TutorPage: React.FC = () => {
           const fallbackReply = generateOfflineTutorReply(
             content,
             state.preferences.level,
-            state.preferences.hindiSupport
+            state.preferences.easyHints
           );
           setTutorHistory([
             ...nextHistory,

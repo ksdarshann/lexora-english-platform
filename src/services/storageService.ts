@@ -35,7 +35,8 @@ export function createInitialState(): UserProgressState {
     preferences: {
       level: 'intermediate',
       dailyGoalMinutes: 20,
-      hindiSupport: true,
+      easyHints: true,
+      nativeLanguage: 'none',
       theme: 'system',
       userName: 'Learner',
     },

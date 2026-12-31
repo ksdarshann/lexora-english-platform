@@ -111,7 +111,8 @@ export const SpeakingPage: React.FC = () => {
         userTranscript: cleaned,
         history: nextHistory.map((t) => ({ role: t.role, text: t.text })),
         level: state.preferences.level,
-        hindiSupport: state.preferences.hindiSupport,
+        easyHints: state.preferences.easyHints,
+        nativeLanguage: state.preferences.nativeLanguage,
       });
 
       const updatedTurns: SpeakingTurn[] = nextHistory.map((t, idx) =>
