@@ -4,11 +4,17 @@ import {
   AlertTriangle,
   ArrowRight,
   BookMarked,
+  BookOpen,
   CalendarCheck,
+  CheckCircle2,
+  Circle,
   Clock,
   Flame,
   GraduationCap,
+  MessageSquareText,
+  Mic,
   PenLine,
+  Snowflake,
   Sparkles,
   Target,
   Zap,
@@ -24,7 +30,12 @@ import {
 } from 'recharts';
 import { useApp } from '../context/AppContext';
 import { buildPersonalLearningPlan, computeWeaknessInsights } from '../services/offlineCoach';
-import { addDaysISO, getTodayISO } from '../services/storageService';
+import {
+  addDaysISO,
+  getDueWords,
+  getTodayChecklist,
+  getTodayISO,
+} from '../services/storageService';
 
 export const DashboardPage: React.FC = () => {
   const { state } = useApp();
@@ -35,6 +46,19 @@ export const DashboardPage: React.FC = () => {
     100,
     Math.round((todayMinutes / Math.max(1, state.preferences.dailyGoalMinutes)) * 100)
   );
+  const ringRadius = 32;
+  const ringCircumference = 2 * Math.PI * ringRadius;
+  const ringOffset = ringCircumference * (1 - goalPct / 100);
+
+  const checklist = useMemo(() => getTodayChecklist(state, today), [state, today]);
+  const checklistDoneCount = checklist.filter((c) => c.done).length;
+  const dueWordsCount = useMemo(
+    () => getDueWords(state.savedWords, today).length,
+    [state.savedWords, today]
+  );
+
+  const yesterdayISO = addDaysISO(today, -1);
+  const streakProtectedYesterday = state.frozenDates.includes(yesterdayISO);
 
   const grammarStats = useMemo(() => {
     if (state.quizHistory.length === 0) return { avgPct: null as number | null, totalQuizzes: 0 };
@@ -93,43 +117,181 @@ export const DashboardPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Welcome Banner */}
-      <section className="surface-card p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span className="capitalize">{state.preferences.level} Track</span>
+      {/* Hero + Today's 3-Task Checklist */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+        <div className="lg:col-span-7 surface-card p-5 sm:p-6 flex flex-col justify-between gap-5 bg-gradient-to-br from-indigo-500/[0.06] via-transparent to-emerald-500/[0.05]">
+          <div className="flex items-start justify-between gap-4">
+            <div className="space-y-1.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span className="capitalize">{state.preferences.level} Track</span>
+                </span>
+                <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-400">
+                  <Snowflake className="w-3.5 h-3.5" />
+                  {state.streakFreezes} Streak Freeze{state.streakFreezes === 1 ? '' : 's'}
+                </span>
+              </div>
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight pt-1">
+                Welcome back, {state.preferences.userName || 'Learner'}
+              </h2>
+              <p className="text-sm text-[var(--text-muted)]">
+                Daily goal: {todayMinutes} / {state.preferences.dailyGoalMinutes} min · Earn +1 Streak Freeze every 7-day streak.
+              </p>
+              {streakProtectedYesterday && (
+                <p className="text-xs font-medium text-sky-600 dark:text-sky-400">
+                  Your Streak Freeze protected yesterday&apos;s missed day—your streak is safe!
+                </p>
+              )}
+            </div>
+
+            {/* Circular Progress Ring */}
+            <div className="relative w-20 h-20 shrink-0 flex items-center justify-center">
+              <svg className="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
+                <circle
+                  cx="40"
+                  cy="40"
+                  r={ringRadius}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="7"
+                  className="text-[var(--bg-subtle)]"
+                />
+                <circle
+                  cx="40"
+                  cy="40"
+                  r={ringRadius}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="7"
+                  strokeLinecap="round"
+                  strokeDasharray={ringCircumference}
+                  strokeDashoffset={ringOffset}
+                  className="text-indigo-600 dark:text-indigo-400 transition-all duration-500"
+                />
+              </svg>
+              <div className="absolute inset-0 flex flex-col items-center justify-center">
+                <span className="text-sm font-bold">{goalPct}%</span>
+                <span className="text-[10px] text-[var(--text-muted)]">Goal</span>
+              </div>
+            </div>
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold tracking-tight">
-            Welcome back, {state.preferences.userName || 'Learner'}
-          </h2>
-          <p className="text-sm text-[var(--text-muted)]">
-            Today&apos;s goal: {todayMinutes} / {state.preferences.dailyGoalMinutes} minutes ({goalPct}%)
-          </p>
-          <div className="w-full max-w-xs h-2 rounded-full bg-[var(--bg-subtle)] overflow-hidden mt-2">
-            <div
-              className="h-full bg-indigo-600 rounded-full transition-all duration-300"
-              style={{ width: `${goalPct}%` }}
-            />
+
+          <div className="flex flex-wrap gap-2.5">
+            <Link
+              to="/smart-tools?tab=quick-practice"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors shadow-sm"
+            >
+              <Zap className="w-4 h-4" />
+              5-Min Quick Practice
+            </Link>
+            <Link
+              to="/daily-challenge"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[var(--border-default)] hover:bg-[var(--bg-subtle)] text-sm font-semibold transition-colors"
+            >
+              <CalendarCheck className="w-4 h-4 text-emerald-500" />
+              Daily Challenge ({challengeStepsDone}/4)
+            </Link>
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-2.5">
-          <Link
-            to="/smart-tools?tab=quick-practice"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors"
-          >
-            <Zap className="w-4 h-4" />
-            5-Min Quick Practice
-          </Link>
-          <Link
-            to="/daily-challenge"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[var(--border-default)] hover:bg-[var(--bg-subtle)] text-sm font-semibold transition-colors"
-          >
-            <CalendarCheck className="w-4 h-4 text-emerald-500" />
-            Daily Challenge ({challengeStepsDone}/4)
-          </Link>
+        {/* Today's 3-Task Checklist */}
+        <div className="lg:col-span-5 surface-card p-5 space-y-3.5">
+          <div className="flex items-center justify-between">
+            <div>
+              <h3 className="font-bold text-base">Today&apos;s 3-Task Checklist</h3>
+              <p className="text-xs text-[var(--text-muted)]">
+                Simple daily routine to stay consistent
+              </p>
+            </div>
+            <span
+              className={`text-xs font-bold px-2.5 py-1 rounded-full ${
+                checklistDoneCount === 3
+                  ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                  : 'surface-subtle text-[var(--text-muted)]'
+              }`}
+            >
+              {checklistDoneCount}/3 Done
+            </span>
+          </div>
+
+          <div className="space-y-2">
+            {checklist.map((task) => (
+              <Link
+                key={task.id}
+                to={task.path}
+                className={`flex items-center justify-between gap-3 p-3 rounded-xl border transition-colors ${
+                  task.done
+                    ? 'bg-emerald-500/[0.07] border-emerald-500/30'
+                    : 'surface-subtle hover:border-indigo-500/40'
+                }`}
+              >
+                <div className="flex items-start gap-2.5 min-w-0">
+                  {task.done ? (
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                  ) : (
+                    <Circle className="w-4 h-4 text-[var(--text-muted)] shrink-0 mt-0.5" />
+                  )}
+                  <div className="min-w-0">
+                    <div
+                      className={`text-xs font-semibold truncate ${
+                        task.done ? 'line-through text-[var(--text-muted)]' : ''
+                      }`}
+                    >
+                      {task.title}
+                    </div>
+                    <div className="text-[11px] text-[var(--text-muted)]">{task.subtitle}</div>
+                  </div>
+                </div>
+                {!task.done && <ArrowRight className="w-3.5 h-3.5 text-indigo-500 shrink-0" />}
+              </Link>
+            ))}
+          </div>
         </div>
+      </section>
+
+      {/* Quick-Launch Practice Studios */}
+      <section className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        {[
+          {
+            to: '/tutor',
+            title: 'AI Tutor',
+            desc: 'Ask doubts & practice live',
+            icon: MessageSquareText,
+            accent: 'text-indigo-500',
+          },
+          {
+            to: '/writing',
+            title: 'Writing Studio',
+            desc: 'Emails & side-by-side diffs',
+            icon: PenLine,
+            accent: 'text-rose-500',
+          },
+          {
+            to: '/speaking',
+            title: 'Speaking Lab',
+            desc: 'Voice & real-life dialogues',
+            icon: Mic,
+            accent: 'text-emerald-500',
+          },
+          {
+            to: '/reading',
+            title: 'Reading Room',
+            desc: 'Stories, news & quizzes',
+            icon: BookOpen,
+            accent: 'text-amber-500',
+          },
+        ].map(({ to, title, desc, icon: Icon, accent }) => (
+          <Link
+            key={to}
+            to={to}
+            className="surface-card p-4 hover:border-indigo-500/50 hover:-translate-y-0.5 transition-all space-y-1.5"
+          >
+            <Icon className={`w-5 h-5 ${accent}`} />
+            <div className="text-sm font-bold">{title}</div>
+            <div className="text-xs text-[var(--text-muted)]">{desc}</div>
+          </Link>
+        ))}
       </section>
 
       {/* KPI Metrics Grid */}
@@ -140,7 +302,9 @@ export const DashboardPage: React.FC = () => {
             <Flame className="w-4 h-4 text-amber-500" />
           </div>
           <div className="text-2xl font-bold">{state.currentStreak} days</div>
-          <div className="text-[11px] text-[var(--text-muted)]">Best: {state.longestStreak} days</div>
+          <div className="text-[11px] text-[var(--text-muted)]">
+            Best: {state.longestStreak}d · {state.streakFreezes} freeze
+          </div>
         </div>
 
         <div className="surface-card p-4 space-y-1">
@@ -158,7 +322,9 @@ export const DashboardPage: React.FC = () => {
             <BookMarked className="w-4 h-4 text-emerald-500" />
           </div>
           <div className="text-2xl font-bold">{state.savedWords.length}</div>
-          <div className="text-[11px] text-[var(--text-muted)]">Personal collection</div>
+          <div className="text-[11px] text-[var(--text-muted)]">
+            {dueWordsCount > 0 ? `${dueWordsCount} card(s) due` : 'All caught up'}
+          </div>
         </div>
 
         <div className="surface-card p-4 space-y-1">

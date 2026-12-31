@@ -44,6 +44,8 @@ export function createInitialState(): UserProgressState {
     xp: 0,
     currentStreak: 0,
     longestStreak: 0,
+    streakFreezes: 1,
+    frozenDates: [],
     lastActiveDate: null,
     activityByDate: {},
     savedWords: [],
@@ -71,6 +73,8 @@ export function loadProgressState(): UserProgressState {
         ...(parsed.preferences ?? {}),
       },
       activityByDate: parsed.activityByDate ?? {},
+      streakFreezes: typeof parsed.streakFreezes === 'number' ? parsed.streakFreezes : initial.streakFreezes,
+      frozenDates: Array.isArray(parsed.frozenDates) ? parsed.frozenDates : [],
       savedWords: Array.isArray(parsed.savedWords) ? parsed.savedWords : [],
       completedLessons: Array.isArray(parsed.completedLessons) ? parsed.completedLessons : [],
       quizHistory: Array.isArray(parsed.quizHistory) ? parsed.quizHistory : [],
@@ -96,12 +100,17 @@ export function saveProgressState(state: UserProgressState): void {
 export function recalculateStreak(
   state: UserProgressState,
   activeDateISO: string
-): Pick<UserProgressState, 'currentStreak' | 'longestStreak' | 'lastActiveDate'> {
+): Pick<
+  UserProgressState,
+  'currentStreak' | 'longestStreak' | 'lastActiveDate' | 'streakFreezes' | 'frozenDates'
+> {
   if (!state.lastActiveDate) {
     return {
       currentStreak: 1,
       longestStreak: Math.max(1, state.longestStreak),
       lastActiveDate: activeDateISO,
+      streakFreezes: state.streakFreezes,
+      frozenDates: state.frozenDates,
     };
   }
   if (state.lastActiveDate === activeDateISO) {
@@ -110,15 +119,81 @@ export function recalculateStreak(
       currentStreak: streak,
       longestStreak: Math.max(streak, state.longestStreak),
       lastActiveDate: activeDateISO,
+      streakFreezes: state.streakFreezes,
+      frozenDates: state.frozenDates,
     };
   }
+
   const yesterday = addDaysISO(activeDateISO, -1);
-  const nextStreak = state.lastActiveDate === yesterday ? state.currentStreak + 1 : 1;
+  const twoDaysAgo = addDaysISO(activeDateISO, -2);
+  let nextStreak = 1;
+  let nextFreezes = state.streakFreezes;
+  let nextFrozenDates = state.frozenDates;
+
+  if (state.lastActiveDate === yesterday) {
+    nextStreak = state.currentStreak + 1;
+    if (nextStreak % 7 === 0 && nextFreezes < 3) {
+      nextFreezes += 1;
+    }
+  } else if (state.lastActiveDate === twoDaysAgo && state.streakFreezes > 0) {
+    // Automatically spend 1 Streak Freeze to protect a 1-day gap
+    nextStreak = state.currentStreak + 1;
+    nextFreezes = Math.max(0, state.streakFreezes - 1);
+    nextFrozenDates = [...state.frozenDates, yesterday].slice(-30);
+  }
+
   return {
     currentStreak: nextStreak,
     longestStreak: Math.max(nextStreak, state.longestStreak),
     lastActiveDate: activeDateISO,
+    streakFreezes: nextFreezes,
+    frozenDates: nextFrozenDates,
   };
+}
+
+export function getTodayChecklist(
+  state: UserProgressState,
+  todayISO: string = getTodayISO()
+): {
+  id: string;
+  title: string;
+  subtitle: string;
+  done: boolean;
+  path: string;
+}[] {
+  const todayMinutes = state.activityByDate[todayISO]?.minutes ?? 0;
+  const targetMinutes = Math.min(10, state.preferences.dailyGoalMinutes);
+  const quizToday = state.quizHistory.some((q) => q.date.slice(0, 10) === todayISO);
+  const reviewedWordToday = state.savedWords.some((w) => w.lastReviewedAt === todayISO);
+  const wroteToday =
+    state.writingHistory.some((w) => w.date.slice(0, 10) === todayISO) ||
+    state.journalEntries.some((j) => j.date === todayISO);
+  const dc = state.dailyChallenges[todayISO];
+  const spokeOrChallengedToday = Boolean(dc?.writingDone || dc?.speakingDone);
+
+  return [
+    {
+      id: 'task-minutes',
+      title: `Practice ${targetMinutes}+ minutes today`,
+      subtitle: `${todayMinutes} / ${targetMinutes} min completed`,
+      done: todayMinutes >= targetMinutes,
+      path: '/smart-tools?tab=quick-practice',
+    },
+    {
+      id: 'task-drill',
+      title: 'Complete 1 Grammar Quiz or Vocab Review',
+      subtitle: quizToday || reviewedWordToday ? 'Completed today' : 'Strengthen accuracy or recall',
+      done: quizToday || reviewedWordToday || Boolean(dc?.grammarDone || dc?.vocabDone),
+      path: state.savedWords.length > 0 ? '/vocabulary' : '/grammar',
+    },
+    {
+      id: 'task-output',
+      title: 'Practice active Writing, Speaking, or Journal',
+      subtitle: wroteToday || spokeOrChallengedToday ? 'Completed today' : 'Turn passive knowledge into fluency',
+      done: wroteToday || spokeOrChallengedToday,
+      path: '/writing',
+    },
+  ];
 }
 
 export function recordStudyActivity(
@@ -135,6 +210,8 @@ export function recordStudyActivity(
           currentStreak: state.currentStreak,
           longestStreak: state.longestStreak,
           lastActiveDate: state.lastActiveDate,
+          streakFreezes: state.streakFreezes,
+          frozenDates: state.frozenDates,
         };
 
   return {

@@ -66,6 +66,11 @@ export const VocabularyPage: React.FC = () => {
     });
   }, [levelFilter, searchQuery]);
 
+  const strictDueCount = useMemo(
+    () => getDueWords(state.savedWords, today).length,
+    [state.savedWords, today]
+  );
+
   const dueCards = useMemo(() => {
     const due = getDueWords(state.savedWords, today);
     return due.length > 0 ? due : state.savedWords;
@@ -238,7 +243,7 @@ export const VocabularyPage: React.FC = () => {
           [
             { id: 'explore', label: 'Explore Words' },
             { id: 'saved', label: `My Collection (${state.savedWords.length})` },
-            { id: 'flashcards', label: 'Spaced Repetition Flashcards' },
+            { id: 'flashcards', label: `Spaced Repetition (${strictDueCount} due)` },
             { id: 'quiz', label: 'Daily Vocab Quiz' },
             { id: 'lookup', label: 'AI Word Lookup' },
           ] as { id: VocabTab; label: string }[]
@@ -342,7 +347,20 @@ export const VocabularyPage: React.FC = () => {
                 onClick={() => setFlipped((f) => !f)}
                 className="surface-subtle rounded-2xl p-8 min-h-[210px] flex flex-col items-center justify-center cursor-pointer space-y-3"
               >
-                <div className="text-2xl font-bold">{activeFlashcard.word}</div>
+                <div className="flex items-center gap-2">
+                  <div className="text-2xl font-bold">{activeFlashcard.word}</div>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      void speakText(activeFlashcard.word);
+                    }}
+                    className="p-1.5 rounded-lg bg-[var(--bg-surface)] hover:text-indigo-500"
+                    aria-label={`Pronounce ${activeFlashcard.word}`}
+                  >
+                    <Volume2 className="w-4 h-4" />
+                  </button>
+                </div>
                 <div className="font-mono text-xs text-[var(--text-muted)]">
                   {activeFlashcard.pronunciation}
                 </div>

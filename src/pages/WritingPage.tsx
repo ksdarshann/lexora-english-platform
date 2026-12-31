@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   AlertCircle,
   Check,
   Copy,
+  History,
   Loader2,
   PenLine,
   Sparkles,
@@ -11,6 +12,58 @@ import { useApp } from '../context/AppContext';
 import { AIServiceError, analyzeWritingWithAI } from '../services/aiService';
 import { analyzeWritingOffline } from '../services/offlineCoach';
 import type { WritingFeedback, WritingMode } from '../types';
+
+interface DiffToken {
+  type: 'same' | 'removed' | 'added';
+  text: string;
+}
+
+function computeWordDiff(original: string, improved: string): DiffToken[] {
+  const a = original.trim().split(/\s+/).filter(Boolean);
+  const b = improved.trim().split(/\s+/).filter(Boolean);
+  const m = a.length;
+  const n = b.length;
+
+  // Guard for very long essays to keep O(m*n) instant
+  if (m * n > 25000) {
+    return [
+      { type: 'removed', text: original },
+      { type: 'added', text: improved },
+    ];
+  }
+
+  const dp: number[][] = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+  for (let i = m - 1; i >= 0; i--) {
+    for (let j = n - 1; j >= 0; j--) {
+      dp[i][j] =
+        a[i] === b[j] ? 1 + dp[i + 1][j + 1] : Math.max(dp[i + 1][j], dp[i][j + 1]);
+    }
+  }
+
+  const tokens: DiffToken[] = [];
+  let i = 0;
+  let j = 0;
+  while (i < m && j < n) {
+    if (a[i] === b[j]) {
+      tokens.push({ type: 'same', text: a[i] });
+      i++;
+      j++;
+    } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+      tokens.push({ type: 'removed', text: a[i] });
+      i++;
+    } else {
+      tokens.push({ type: 'added', text: b[j] });
+      j++;
+    }
+  }
+  while (i < m) {
+    tokens.push({ type: 'removed', text: a[i++] });
+  }
+  while (j < n) {
+    tokens.push({ type: 'added', text: b[j++] });
+  }
+  return tokens;
+}
 
 const MODES: { id: WritingMode; label: string; hint: string }[] = [
   { id: 'casual', label: 'Casual Conversation', hint: 'Friendly, natural everyday tone' },
@@ -31,6 +84,11 @@ export const WritingPage: React.FC = () => {
   const [noticeMsg, setNoticeMsg] = useState<string | null>(null);
   const [result, setResult] = useState<WritingFeedback | null>(null);
   const [copied, setCopied] = useState(false);
+
+  const diffTokens = useMemo(
+    () => (result ? computeWordDiff(result.originalText, result.correctedText) : []),
+    [result]
+  );
 
   const handleAnalyze = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -226,6 +284,38 @@ export const WritingPage: React.FC = () => {
                 <p className="text-sm leading-relaxed whitespace-pre-wrap">{result.correctedText}</p>
               </div>
             </div>
+
+            {/* Inline Word-Level Visual Diff */}
+            <div className="surface-subtle rounded-xl p-4 space-y-2">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                Inline Changes Highlighted
+              </div>
+              <p className="text-sm leading-relaxed flex flex-wrap gap-x-1.5 gap-y-1">
+                {diffTokens.map((tok, idx) => {
+                  if (tok.type === 'removed') {
+                    return (
+                      <span
+                        key={idx}
+                        className="px-1 rounded bg-rose-500/15 text-rose-600 dark:text-rose-400 line-through"
+                      >
+                        {tok.text}
+                      </span>
+                    );
+                  }
+                  if (tok.type === 'added') {
+                    return (
+                      <span
+                        key={idx}
+                        className="px-1 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-medium"
+                      >
+                        {tok.text}
+                      </span>
+                    );
+                  }
+                  return <span key={idx}>{tok.text}</span>;
+                })}
+              </p>
+            </div>
           </div>
 
           {/* Detailed Explanations & Vocabulary Upgrades */}
@@ -278,6 +368,39 @@ export const WritingPage: React.FC = () => {
                 </div>
               )}
             </div>
+          </div>
+        </section>
+      )}
+
+      {/* Recent Writing History */}
+      {state.writingHistory.length > 0 && (
+        <section className="surface-card p-5 space-y-3">
+          <div className="flex items-center justify-between">
+            <h3 className="text-sm font-bold flex items-center gap-2">
+              <History className="w-4 h-4 text-indigo-500" />
+              Recent Writing Checks ({state.writingHistory.length})
+            </h3>
+            <span className="text-xs text-[var(--text-muted)]">Click any entry to inspect</span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            {state.writingHistory.slice(0, 6).map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  setResult(item);
+                  setDraft(item.originalText);
+                  setMode(item.mode);
+                }}
+                className="surface-subtle rounded-xl p-3 text-left hover:border-indigo-500/40 transition-colors space-y-1"
+              >
+                <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
+                  <span className="capitalize font-semibold">{item.mode}</span>
+                  <span>Score: {item.readabilityScore}/100</span>
+                </div>
+                <p className="text-xs line-clamp-2">{item.originalText}</p>
+              </button>
+            ))}
           </div>
         </section>
       )}

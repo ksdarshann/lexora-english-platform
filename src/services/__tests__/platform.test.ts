@@ -29,20 +29,26 @@ describe('curriculumData coverage', () => {
 });
 
 describe('storageService persistence & SM-2', () => {
-  it('increments streak on consecutive days and resets on skipped days', () => {
+  it('protects a 1-day gap with Streak Freeze and resets when freezes are 0', () => {
     let state = createInitialState();
+    expect(state.streakFreezes).toBe(1);
     state = recordStudyActivity(state, 10, 20, '2026-12-28');
     expect(state.currentStreak).toBe(1);
 
     state = recordStudyActivity(state, 15, 30, '2026-12-29');
     expect(state.currentStreak).toBe(2);
-    expect(state.longestStreak).toBe(2);
 
-    // Skipped Dec 30 -> resets streak to 1 on Dec 31
+    // Skipped Dec 30 -> automatically consumes 1 Streak Freeze on Dec 31
     state = recordStudyActivity(state, 5, 10, '2026-12-31');
+    expect(state.currentStreak).toBe(3);
+    expect(state.streakFreezes).toBe(0);
+    expect(state.frozenDates).toContain('2026-12-30');
+
+    // Skip Jan 1 with 0 freezes left -> resets to 1 on Jan 2
+    state = recordStudyActivity(state, 5, 10, '2027-01-02');
     expect(state.currentStreak).toBe(1);
-    expect(state.longestStreak).toBe(2);
-    expect(state.totalMinutes).toBe(30);
+    expect(state.longestStreak).toBe(3);
+    expect(state.totalMinutes).toBe(35);
   });
 
   it('schedules SM-2 spaced repetition intervals properly', () => {

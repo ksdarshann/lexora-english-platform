@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import {
   BookOpen,
@@ -13,6 +13,7 @@ import {
   Moon,
   PenLine,
   Settings,
+  Snowflake,
   Sparkles,
   Sun,
   Wifi,
@@ -20,6 +21,7 @@ import {
   X,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { getDueWords, getTodayISO } from '../services/storageService';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard },
@@ -38,6 +40,18 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   const [mobileOpen, setMobileOpen] = useState(false);
   const { state, aiStatus, updatePreferences } = useApp();
   const location = useLocation();
+  const today = getTodayISO();
+
+  const dueVocabCount = useMemo(
+    () => getDueWords(state.savedWords, today).length,
+    [state.savedWords, today]
+  );
+
+  const dailyChallengeDoneCount = useMemo(() => {
+    const dc = state.dailyChallenges[today];
+    if (!dc) return 0;
+    return [dc.vocabDone, dc.grammarDone, dc.writingDone, dc.speakingDone].filter(Boolean).length;
+  }, [state.dailyChallenges, today]);
 
   const isCurrentlyDark =
     state.preferences.theme === 'dark' ||
@@ -51,13 +65,23 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 
   const currentNav = NAV_ITEMS.find((n) => n.to === location.pathname);
 
+  const getBadgeForPath = (path: string) => {
+    if (path === '/vocabulary' && dueVocabCount > 0) {
+      return `${dueVocabCount} due`;
+    }
+    if (path === '/daily-challenge') {
+      return `${dailyChallengeDoneCount}/4`;
+    }
+    return null;
+  };
+
   const SidebarContent = (
     <div className="flex flex-col h-full justify-between p-4">
       <div className="space-y-5">
         {/* Brand */}
         <div className="flex items-center justify-between px-2">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-indigo-600 text-white font-bold flex items-center justify-center shadow-sm">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white font-bold flex items-center justify-center shadow-sm">
               Lx
             </div>
             <div>
@@ -77,24 +101,44 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 
         {/* Navigation Links */}
         <nav className="space-y-1" aria-label="Main navigation">
-          {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={to === '/'}
-              onClick={() => setMobileOpen(false)}
-              className={({ isActive }) =>
-                `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
-                  isActive
-                    ? 'bg-indigo-600 text-white shadow-sm'
-                    : 'text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]'
-                }`
-              }
-            >
-              <Icon className="w-4 h-4 shrink-0" />
-              <span className="truncate">{label}</span>
-            </NavLink>
-          ))}
+          {NAV_ITEMS.map(({ to, label, icon: Icon }) => {
+            const badge = getBadgeForPath(to);
+            return (
+              <NavLink
+                key={to}
+                to={to}
+                end={to === '/'}
+                onClick={() => setMobileOpen(false)}
+                className={({ isActive }) =>
+                  `flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${
+                    isActive
+                      ? 'bg-indigo-600 text-white shadow-sm'
+                      : 'text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]'
+                  }`
+                }
+              >
+                {({ isActive }) => (
+                  <>
+                    <span className="flex items-center gap-3 min-w-0">
+                      <Icon className="w-4 h-4 shrink-0" />
+                      <span className="truncate">{label}</span>
+                    </span>
+                    {badge && (
+                      <span
+                        className={`text-[10px] font-semibold px-2 py-0.5 rounded-full shrink-0 ${
+                          isActive
+                            ? 'bg-white/20 text-white'
+                            : 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400'
+                        }`}
+                      >
+                        {badge}
+                      </span>
+                    )}
+                  </>
+                )}
+              </NavLink>
+            );
+          })}
         </nav>
       </div>
 
@@ -122,16 +166,24 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 
         <div className="flex items-center justify-between px-1 text-xs text-[var(--text-muted)]">
           <span className="capitalize font-medium">Level: {state.preferences.level}</span>
-          <span className="inline-flex items-center gap-1 font-semibold text-amber-500">
-            <Flame className="w-3.5 h-3.5" /> {state.currentStreak}d
-          </span>
+          <div className="flex items-center gap-2.5">
+            <span
+              className="inline-flex items-center gap-1 font-semibold text-sky-500"
+              title="Streak Freezes available"
+            >
+              <Snowflake className="w-3.5 h-3.5" /> {state.streakFreezes}
+            </span>
+            <span className="inline-flex items-center gap-1 font-semibold text-amber-500">
+              <Flame className="w-3.5 h-3.5" /> {state.currentStreak}d
+            </span>
+          </div>
         </div>
       </div>
     </div>
   );
 
   return (
-    <div className="min-h-screen flex bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+    <div className="min-h-screen flex bg-[var(--bg-canvas)] text-[var(--text-primary)] pb-16 lg:pb-0">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:block w-64 shrink-0 border-r border-[var(--border-default)] bg-[var(--bg-surface)] sticky top-0 h-screen overflow-y-auto">
         {SidebarContent}
@@ -173,7 +225,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             </h1>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-2.5">
             <button
               type="button"
               onClick={() =>
@@ -188,6 +240,14 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             >
               Easy Hints: {state.preferences.easyHints ? 'On' : 'Off'}
             </button>
+
+            <div
+              className="hidden sm:flex items-center gap-1 px-2.5 py-1 rounded-full surface-subtle text-xs font-semibold text-sky-500"
+              title="Streak Freezes protect your streak if you miss 1 day"
+            >
+              <Snowflake className="w-3.5 h-3.5" />
+              <span>{state.streakFreezes}</span>
+            </div>
 
             <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full surface-subtle text-xs font-semibold">
               <Flame className="w-3.5 h-3.5 text-amber-500" />
@@ -214,6 +274,41 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           {children}
         </main>
       </div>
+
+      {/* Mobile Bottom Quick-Navigation Bar */}
+      <nav
+        aria-label="Mobile quick navigation"
+        className="fixed bottom-0 inset-x-0 z-30 lg:hidden h-16 px-2 border-t border-[var(--border-default)] bg-[var(--bg-surface)]/95 backdrop-blur grid grid-cols-5 items-center"
+      >
+        {[
+          { to: '/', label: 'Home', icon: LayoutDashboard },
+          { to: '/tutor', label: 'Tutor', icon: MessageSquareText },
+          { to: '/vocabulary', label: 'Vocab', icon: Library },
+          { to: '/writing', label: 'Write', icon: PenLine },
+        ].map(({ to, label, icon: Icon }) => (
+          <NavLink
+            key={to}
+            to={to}
+            end={to === '/'}
+            className={({ isActive }) =>
+              `flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium py-1 rounded-xl ${
+                isActive ? 'text-indigo-600 dark:text-indigo-400' : 'text-[var(--text-muted)]'
+              }`
+            }
+          >
+            <Icon className="w-4 h-4" />
+            <span>{label}</span>
+          </NavLink>
+        ))}
+        <button
+          type="button"
+          onClick={() => setMobileOpen(true)}
+          className="flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium py-1 text-[var(--text-muted)]"
+        >
+          <Menu className="w-4 h-4" />
+          <span>More</span>
+        </button>
+      </nav>
     </div>
   );
 };

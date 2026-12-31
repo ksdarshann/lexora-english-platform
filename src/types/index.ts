@@ -195,6 +195,8 @@ export interface UserProgressState {
   xp: number;
   currentStreak: number;
   longestStreak: number;
+  streakFreezes: number;
+  frozenDates: string[];
   lastActiveDate: string | null;
   activityByDate: Record<string, DailyActivityLog>;
   savedWords: VocabWord[];
