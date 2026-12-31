@@ -188,7 +188,7 @@ export const DashboardPage: React.FC = () => {
 
       {/* Charts Row */}
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
-        <div className="surface-card p-5 space-y-3">
+        <div className="surface-card p-5 space-y-3 min-w-0">
           <div className="flex items-center justify-between">
             <div>
               <h3 className="font-semibold text-base">Weekly Learning Activity</h3>
@@ -219,7 +219,7 @@ export const DashboardPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="surface-card p-5 space-y-3">
+        <div className="surface-card p-5 space-y-3 min-w-0">
           <div>
             <h3 className="font-semibold text-base">Grammar Performance by Topic</h3>
             <p className="text-xs text-[var(--text-muted)]">Real accuracy calculated from your quiz attempts</p>

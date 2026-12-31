@@ -7,5 +7,16 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [react(), tailwindcss()],
     base: env.VITE_BASE_PATH || './',
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks: {
+            'react-vendor': ['react', 'react-dom', 'react-router-dom'],
+            'charts-vendor': ['recharts'],
+            'icons-vendor': ['lucide-react'],
+          },
+        },
+      },
+    },
   };
 });

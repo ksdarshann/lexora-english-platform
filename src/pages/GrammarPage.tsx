@@ -20,6 +20,13 @@ export const GrammarPage: React.FC = () => {
   const [selectedTopic, setSelectedTopic] = useState<GrammarTopicId>(
     GRAMMAR_TOPICS.some((t) => t.id === initialTopic) ? initialTopic : 'tenses'
   );
+
+  useEffect(() => {
+    const param = searchParams.get('topic') as GrammarTopicId | null;
+    if (param && GRAMMAR_TOPICS.some((t) => t.id === param)) {
+      setSelectedTopic(param);
+    }
+  }, [searchParams]);
   const [levelFilter, setLevelFilter] = useState<LearningLevel | 'all'>(state.preferences.level);
   const [customAIQuestions, setCustomAIQuestions] = useState<GrammarQuestion[]>([]);
   const [isGenerating, setIsGenerating] = useState(false);
