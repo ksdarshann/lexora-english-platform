@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { buildMatchPairs } from '../../components/MatchFollowingGame';
+import { SMART_ENGLISH_TIPS } from '../../data/curriculumData';
 import { GRAMMAR_QUESTIONS, GRAMMAR_TOPICS } from '../../data/grammarData';
 import {
   analyzeWritingOffline,
@@ -24,6 +26,15 @@ describe('curriculumData coverage', () => {
     for (const topic of GRAMMAR_TOPICS) {
       const count = GRAMMAR_QUESTIONS.filter((q) => q.topic === topic.id).length;
       expect(count).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it('provides Smart English Tips and 5-pair Match the Following rounds across categories', () => {
+    expect(SMART_ENGLISH_TIPS.some((t) => t.sayThis.includes('prefer'))).toBe(true);
+    expect(SMART_ENGLISH_TIPS.some((t) => t.sayThis.includes('a university'))).toBe(true);
+    for (const cat of ['vocab', 'idioms', 'phrasal', 'tips'] as const) {
+      const roundPairs = buildMatchPairs(cat, 0);
+      expect(roundPairs).toHaveLength(5);
     }
   });
 });

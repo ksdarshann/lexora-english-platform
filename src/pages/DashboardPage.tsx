@@ -1,24 +1,28 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AlertTriangle,
   ArrowRight,
   BookMarked,
-  BookOpen,
   CalendarCheck,
   CheckCircle2,
   Circle,
   Clock,
   Flame,
   GraduationCap,
+  Lightbulb,
   MessageSquareText,
   Mic,
   PenLine,
+  Puzzle,
   Snowflake,
   Sparkles,
   Target,
+  Volume2,
   Zap,
 } from 'lucide-react';
+import { SMART_ENGLISH_TIPS } from '../data/curriculumData';
+import { speakText } from '../services/speechService';
 import {
   Bar,
   BarChart,
@@ -40,6 +44,8 @@ import {
 export const DashboardPage: React.FC = () => {
   const { state } = useApp();
   const today = getTodayISO();
+  const [tipOffset, setTipOffset] = useState(0);
+  const dailyTip = SMART_ENGLISH_TIPS[tipOffset % SMART_ENGLISH_TIPS.length];
 
   const todayMinutes = state.activityByDate[today]?.minutes ?? 0;
   const goalPct = Math.min(
@@ -275,10 +281,10 @@ export const DashboardPage: React.FC = () => {
             accent: 'text-emerald-500',
           },
           {
-            to: '/reading',
-            title: 'Reading Room',
-            desc: 'Stories, news & quizzes',
-            icon: BookOpen,
+            to: '/vocabulary?tab=match',
+            title: 'Match Game',
+            desc: 'Match words, idioms & tips',
+            icon: Puzzle,
             accent: 'text-amber-500',
           },
         ].map(({ to, title, desc, icon: Icon, accent }) => (
@@ -292,6 +298,48 @@ export const DashboardPage: React.FC = () => {
             <div className="text-xs text-[var(--text-muted)]">{desc}</div>
           </Link>
         ))}
+      </section>
+
+      {/* Smart Natural English Tip Card */}
+      <section className="surface-card p-5 border-l-4 border-l-indigo-500 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="space-y-2 min-w-0">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-indigo-500">
+            <Lightbulb className="w-4 h-4" />
+            Smart English Tip · {dailyTip.title}
+          </div>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+            <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
+              Say: &ldquo;{dailyTip.sayThis}&rdquo;
+            </span>
+            <span className="text-rose-500 line-through text-xs">
+              Avoid: &ldquo;{dailyTip.avoidThis}&rdquo;
+            </span>
+          </div>
+          <p className="text-xs text-[var(--text-muted)]">{dailyTip.why}</p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => void speakText(dailyTip.sayThis)}
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl surface-subtle text-xs font-semibold hover:text-indigo-500"
+          >
+            <Volume2 className="w-3.5 h-3.5" /> Listen
+          </button>
+          <button
+            type="button"
+            onClick={() => setTipOffset((i) => i + 1)}
+            className="px-3 py-2 rounded-xl surface-subtle text-xs font-semibold hover:border-indigo-500/40"
+          >
+            Next Tip
+          </button>
+          <Link
+            to="/smart-tools?tab=tips"
+            className="px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold"
+          >
+            All Tips
+          </Link>
+        </div>
       </section>
 
       {/* KPI Metrics Grid */}

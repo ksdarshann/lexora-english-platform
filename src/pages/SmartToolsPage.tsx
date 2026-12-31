@@ -11,12 +11,14 @@ import {
   Volume2,
   Zap,
 } from 'lucide-react';
+import { MatchFollowingGame } from '../components/MatchFollowingGame';
 import {
   COMMON_MISTAKES,
   CONFUSING_WORD_PAIRS,
   IDIOMS_LIST,
   JOURNAL_PROMPTS,
   PHRASAL_VERBS_LIST,
+  SMART_ENGLISH_TIPS,
   VOCABULARY_DECK,
 } from '../data/curriculumData';
 import { GRAMMAR_QUESTIONS } from '../data/grammarData';
@@ -41,7 +43,9 @@ type SmartTab =
   | 'journal'
   | 'plan'
   | 'weaknesses'
-  | 'quick-practice';
+  | 'quick-practice'
+  | 'match'
+  | 'tips';
 
 const TABS: { id: SmartTab; label: string }[] = [
   { id: 'rewriter', label: '1. Sentence Rewriter' },
@@ -54,6 +58,8 @@ const TABS: { id: SmartTab; label: string }[] = [
   { id: 'plan', label: '8. Learning Plan' },
   { id: 'weaknesses', label: '9. Weakness Detection' },
   { id: 'quick-practice', label: '10. 5-Min Quick Practice' },
+  { id: 'match', label: '11. Match the Following' },
+  { id: 'tips', label: '12. Smart English Tips' },
 ];
 
 export const SmartToolsPage: React.FC = () => {
@@ -735,6 +741,40 @@ export const SmartToolsPage: React.FC = () => {
               )}
             </div>
           )}
+        </div>
+      )}
+
+      {/* 11. Match the Following */}
+      {activeTab === 'match' && <MatchFollowingGame />}
+
+      {/* 12. Smart English Tips */}
+      {activeTab === 'tips' && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {SMART_ENGLISH_TIPS.map((tip) => (
+            <div key={tip.id} className="surface-card p-5 space-y-2.5 text-xs">
+              <div className="flex items-start justify-between gap-2">
+                <h3 className="font-bold text-sm text-indigo-500">{tip.title}</h3>
+                <button
+                  type="button"
+                  onClick={() => void speakText(tip.sayThis)}
+                  className="p-1.5 rounded-lg surface-subtle shrink-0"
+                  aria-label={`Listen to ${tip.sayThis}`}
+                >
+                  <Volume2 className="w-3.5 h-3.5" />
+                </button>
+              </div>
+              <div className="text-emerald-600 dark:text-emerald-400 font-semibold text-sm">
+                Say: &ldquo;{tip.sayThis}&rdquo;
+              </div>
+              <div className="text-rose-500 line-through">
+                Avoid: &ldquo;{tip.avoidThis}&rdquo;
+              </div>
+              <p>{tip.why}</p>
+              <div className="surface-subtle rounded-xl p-2.5 italic">
+                Example: {tip.example}
+              </div>
+            </div>
+          ))}
         </div>
       )}
     </div>

@@ -1,4 +1,5 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   Bookmark,
   BookmarkCheck,
@@ -9,6 +10,7 @@ import {
   Sparkles,
   Volume2,
 } from 'lucide-react';
+import { MatchFollowingGame } from '../components/MatchFollowingGame';
 import { VOCABULARY_DECK } from '../data/curriculumData';
 import { useApp } from '../context/AppContext';
 import { lookupVocabularyWordWithAI } from '../services/aiService';
@@ -17,11 +19,23 @@ import { speakText } from '../services/speechService';
 import { getDueWords, getTodayISO } from '../services/storageService';
 import type { LearningLevel, VocabWord } from '../types';
 
-type VocabTab = 'explore' | 'saved' | 'flashcards' | 'quiz' | 'lookup';
+type VocabTab = 'explore' | 'saved' | 'flashcards' | 'match' | 'quiz' | 'lookup';
 
 export const VocabularyPage: React.FC = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
   const { state, toggleSaveWord, reviewWordCard, recordQuizAttempt } = useApp();
-  const [tab, setTab] = useState<VocabTab>('explore');
+  const initialTab = searchParams.get('tab') as VocabTab | null;
+  const validTabs: VocabTab[] = ['explore', 'saved', 'flashcards', 'match', 'quiz', 'lookup'];
+  const [tab, setTab] = useState<VocabTab>(
+    initialTab && validTabs.includes(initialTab) ? initialTab : 'explore'
+  );
+
+  useEffect(() => {
+    const param = searchParams.get('tab') as VocabTab | null;
+    if (param && validTabs.includes(param)) {
+      setTab(param);
+    }
+  }, [searchParams]);
   const [levelFilter, setLevelFilter] = useState<LearningLevel | 'all'>('all');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -244,6 +258,7 @@ export const VocabularyPage: React.FC = () => {
             { id: 'explore', label: 'Explore Words' },
             { id: 'saved', label: `My Collection (${state.savedWords.length})` },
             { id: 'flashcards', label: `Spaced Repetition (${strictDueCount} due)` },
+            { id: 'match', label: 'Match the Following' },
             { id: 'quiz', label: 'Daily Vocab Quiz' },
             { id: 'lookup', label: 'AI Word Lookup' },
           ] as { id: VocabTab; label: string }[]
@@ -251,7 +266,10 @@ export const VocabularyPage: React.FC = () => {
           <button
             key={t.id}
             type="button"
-            onClick={() => setTab(t.id)}
+            onClick={() => {
+              setTab(t.id);
+              setSearchParams({ tab: t.id });
+            }}
             className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors ${
               tab === t.id
                 ? 'bg-indigo-600 text-white'
@@ -408,6 +426,8 @@ export const VocabularyPage: React.FC = () => {
           ) : null}
         </div>
       )}
+
+      {tab === 'match' && <MatchFollowingGame />}
 
       {tab === 'quiz' && (
         <div className="max-w-xl mx-auto surface-card p-6 space-y-4">

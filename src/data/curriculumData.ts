@@ -693,3 +693,95 @@ export const JOURNAL_PROMPTS = [
   'Imagine explaining your favorite hobby to someone who has never tried it.',
   'What is one workplace or study challenge you handled better this month than last month?',
 ];
+
+export interface SmartEnglishTip {
+  id: string;
+  title: string;
+  sayThis: string;
+  avoidThis: string;
+  why: string;
+  example: string;
+}
+
+export const SMART_ENGLISH_TIPS: SmartEnglishTip[] = [
+  {
+    id: 'tip-prefer-to',
+    title: 'Use "prefer X to Y", never "prefer X than Y"',
+    sayThis: 'I prefer cake to ice cream.',
+    avoidThis: 'I prefer cake than ice cream.',
+    why: 'With the verb "prefer", always connect the two choices using "to" (or "rather than" for actions).',
+    example: 'I prefer walking in the morning to going to the gym.',
+  },
+  {
+    id: 'tip-a-university',
+    title: 'Say "a university", not "an university"',
+    sayThis: 'She studies at a university.',
+    avoidThis: 'She studies at an university.',
+    why: 'Choose "a" or "an" by SOUND, not spelling. "University" starts with a "yoo" consonant sound, just like "user" or "useful".',
+    example: 'He had a useful meeting with a European client, and it lasted an hour.',
+  },
+  {
+    id: 'tip-look-forward',
+    title: 'Use "-ing" after "look forward to"',
+    sayThis: 'I look forward to meeting you.',
+    avoidThis: 'I look forward to meet you.',
+    why: 'Here "to" is a preposition, so the verb after it takes the "-ing" form ("meeting", "hearing", "working").',
+    example: 'We look forward to hearing your feedback on Friday.',
+  },
+  {
+    id: 'tip-cope-with',
+    title: 'Say "cope with", never "cope up with"',
+    sayThis: 'She copes well with deadlines.',
+    avoidThis: 'She copes up well with deadlines.',
+    why: '"Cope" already means handle or manage—adding "up" is unnecessary and incorrect in standard English.',
+    example: 'Short daily breaks help me cope with heavy workloads.',
+  },
+  {
+    id: 'tip-comprise',
+    title: 'Use "comprise" without "of" (or say "consist of")',
+    sayThis: 'The team comprises five engineers.',
+    avoidThis: 'The team comprises of five engineers.',
+    why: '"Comprise" means "include/contain", so never add "of". If you want "of", use "consist of" or "is made up of".',
+    example: 'The course consists of six modules, and each module comprises three lessons.',
+  },
+  {
+    id: 'tip-prepone',
+    title: 'Replace "prepone" with "move up" or "bring forward"',
+    sayThis: 'Can we move the call forward to 2 PM?',
+    avoidThis: 'Can we prepone the call to 2 PM?',
+    why: '"Prepone" is rarely understood outside South Asia. Global teams say "move earlier", "move up", or "reschedule earlier".',
+    example: 'Since everyone is free, let us move the review up by one hour.',
+  },
+  {
+    id: 'tip-years-ago',
+    title: 'Use "ago" with Past Simple, not "back"',
+    sayThis: 'I joined the company two years ago.',
+    avoidThis: 'I joined the company two years back.',
+    why: '"Two years ago" is standard in both speaking and formal writing; "two years back" is overly casual.',
+    example: 'We launched that feature six months ago.',
+  },
+  {
+    id: 'tip-enough',
+    title: 'Put "enough" AFTER adjectives, BEFORE nouns',
+    sayThis: 'The room is big enough, and we have enough chairs.',
+    avoidThis: 'The room is enough big, and we have chairs enough.',
+    why: 'Remember the pattern: "tall enough / clear enough" (after adjective), "enough time / enough chairs" (before noun).',
+    example: 'Is the audio loud enough for everyone at the back?',
+  },
+  {
+    id: 'tip-return-back',
+    title: 'Drop "back" after "return" or "reply"',
+    sayThis: 'Please reply to the email before noon.',
+    avoidThis: 'Please revert back to the email before noon.',
+    why: 'Words starting with "re-" (return, reply, repeat, revert) already mean "back/again".',
+    example: 'Could you repeat that last line? (never "repeat again")',
+  },
+  {
+    id: 'tip-staff-plural',
+    title: 'Remember "information" & "feedback" have no "-s"',
+    sayThis: 'Thanks for the useful feedback and information.',
+    avoidThis: 'Thanks for the useful feedbacks and informations.',
+    why: 'Words like information, feedback, advice, equipment, and luggage are uncountable in English—use "a piece of" if counting.',
+    example: 'She gave me two helpful pieces of advice before the interview.',
+  },
+];
