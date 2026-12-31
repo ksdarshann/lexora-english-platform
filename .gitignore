@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+worker/node_modules/
+
+# Build output
+dist/
+worker/.wrangler/
+
+# Local environment & secrets (NEVER commit secrets)
+.env
+.env.local
+.env.*.local
+worker/.dev.vars
+
+# Editor & OS
+.DS_Store
+Thumbs.db
+*.log

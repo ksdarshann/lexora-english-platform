@@ -1,0 +1,8 @@
+name = "lexora-deepseek-proxy"
+main = "src/index.ts"
+compatibility_date = "2025-05-01"
+
+[vars]
+# Comma-separated list of allowed frontend origins (update with your GitHub Pages URL)
+ALLOWED_ORIGIN = "https://ksdarshann.github.io,http://localhost:5173,http://127.0.0.1:5173"
+DEEPSEEK_MODEL = "deepseek-chat"
